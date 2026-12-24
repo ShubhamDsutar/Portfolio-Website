@@ -71,7 +71,7 @@ function initFooterName() {
   }, { rootMargin: '400px' });
   near.observe(host);
   // The Ask button would sit on top of the last letters, so it steps aside here.
-  new IntersectionObserver(([entry]) => $('#ask-toggle').classList.toggle('is-tucked', entry.isIntersecting), { rootMargin: '0px 0px -90px' }).observe(host);
+  new IntersectionObserver(([entry]) => $('#ask-toggle').classList.toggle('is-tucked', entry.isIntersecting), { rootMargin: '0px 0px -24px' }).observe(host);
 }
 
 initHeader();

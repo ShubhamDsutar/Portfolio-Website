@@ -334,8 +334,8 @@ form .button { margin-top: 18px; }
 .sent h3 { font-size: 1.75rem; } .contact-panel .sent p { margin: 0; }
 .footer-row { display: flex; justify-content: space-between; gap: 8px 32px; padding-block: 24px 8px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .9375rem; }
 /* The name: plain large type until (or unless) the animated field takes over */
-.footer-name { --side: 36; position: relative; display: grid; place-items: center; min-height: clamp(110px, 24vw, 330px); overflow: hidden; }
-.footer-name p { color: #33363c; font-size: min(12vw, 160px); font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.footer-name { position: relative; display: grid; place-items: end center; min-height: 18vw; overflow: hidden; }
+.footer-name p { color: #33363c; margin-bottom: -.235em; font-size: 12.8vw; font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
 .footer-name canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(transparent, rgba(0, 0, 0, .16) calc(var(--fade, 120px) * .3), rgba(0, 0, 0, .68) calc(var(--fade, 120px) * .6), #000 var(--fade, 120px)); }
 .footer-name.is-live { min-height: 0; } .footer-name.is-live p { opacity: 0; }
 .footer a { color: var(--ink); text-underline-offset: 4px; }
@@ -441,7 +441,7 @@ dialog::backdrop { background: rgba(6, 7, 8, .72); backdrop-filter: blur(6px); }
   .note-search, .note-search input { width: 100%; }
   .capability { padding: 20px; } .vignette { margin: -12px -12px 0; }
   .ask-toggle span { display: none; } .ask-toggle, .ask-panel { right: 14px; bottom: 14px; }
-  .footer-row { flex-direction: column; } .footer-name { --side: 18; } .overlap-track { gap: 2px; }
+  .footer-row { flex-direction: column; } .overlap-track { gap: 2px; }
 }
 
 /* 12 — reduced motion */

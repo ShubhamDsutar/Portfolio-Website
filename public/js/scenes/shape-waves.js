@@ -7,6 +7,7 @@
 import { reducedMotion } from '../util.js';
 
 const STEP = 1 / 60, INTRO_END = 1.66, INTRO_SECONDS = 1.9;
+const SHOWN = 0.91;   // how much of the letters' height is visible; the rest is cut off by the bottom of the page
 
 const VERTEX = `#version 300 es
 void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
@@ -125,25 +126,24 @@ export function mountShapeWaves(host, { text, color = '#5d616a', hoverColor = '#
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, cols, rows, 0, gl.RED, gl.UNSIGNED_BYTE, charges);
   }
 
-  /** Sizes the field so the name runs edge to edge of the page's column. */
+  /** Sizes the field so the name spans the whole window and its feet sink below the page's edge. */
   function layout() {
     const width = host.clientWidth;
     if (!width || lost) return;
-    const column = Math.min(1200, width - parseFloat(getComputedStyle(host).getPropertyValue('--side') || 36) * 2);
+    const column = width - Math.max(10, width * 0.018) * 2;
     pen.font = `${fontWeight} 100px ${family}`;
     if ('letterSpacing' in pen) pen.letterSpacing = '0px';
     const box = pen.measureText(text);
     const font = (column / (box.actualBoundingBoxLeft + box.actualBoundingBoxRight)) * 100;
     const glyph = (font * (box.actualBoundingBoxAscent + box.actualBoundingBoxDescent)) / 100;
-    const above = Math.max(44, glyph * 0.62), below = Math.max(18, glyph * 0.3);
-    const height = Math.round(above + glyph + below);
+    const above = Math.max(44, glyph * 0.62);
+    const height = Math.round(above + glyph * SHOWN);
     host.style.height = `${height}px`; host.style.setProperty('--fade', `${Math.round(above + glyph * 0.3)}px`);
 
     ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-    const wanted = Math.min(9, Math.max(3, Math.round(glyph / 17)));
-    cols = Math.max(1, Math.round(width / wanted)); cell = canvas.width / cols; rows = Math.max(1, Math.floor(canvas.height / cell));
-    top = (canvas.height - rows * cell) / 2;
+    const wanted = Math.min(10, Math.max(ratio >= 2 ? 2.25 : 3, glyph / 21));
+    cols = Math.max(1, Math.round(width / wanted)); cell = canvas.width / cols; rows = Math.ceil(canvas.height / cell);   // the last row runs off the bottom with the letters
     heights = new Float32Array(cols * rows); previous = new Float32Array(cols * rows); charges = new Uint8Array(cols * rows); rippling = false;
 
     ink.width = canvas.width; ink.height = canvas.height;
