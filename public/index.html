@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Sutar, product-minded engineer</title>
+  <meta name="description" content="Shubham Sutar is a product-minded engineer in Mumbai who designs and builds dependable digital products, interfaces, and AI tools.">
+  <meta name="theme-color" content="#0f1012">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shubham Sutar, product-minded engineer">
+  <meta property="og:description" content="Digital products that bring together considered design, practical AI, and dependable engineering.">
+  <meta property="og:image" content="/assets/og.jpg?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner wrap">
+      <a class="wordmark" href="#home"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#loop"/></svg>Shubham Sutar</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#toolbox" data-nav="toolbox">Capabilities</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#writing" data-nav="writing">Writing</a>
+        <div class="nav-more">
+          <button type="button" id="more-toggle" aria-expanded="false" aria-controls="more-menu">More <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></button>
+          <div class="more-menu" id="more-menu" hidden>
+            <a href="#experience" data-nav="experience">Experience</a>
+            <a href="#process" data-nav="process">How I work</a>
+            <a href="#uses" data-nav="uses">Setup</a>
+            <a href="#guestbook" data-nav="guestbook">Guestbook</a>
+          </div>
+        </div>
+      </nav>
+      <button class="search-button" id="search-toggle" type="button" aria-label="Search this portfolio" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <a class="button primary small nav-book" href="#contact" data-nav="contact" data-book-call>Book a call</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    <a href="#work">Work</a><a href="#toolbox">Capabilities</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#process">How I work</a><a href="#writing">Writing</a><a href="#uses">Setup</a><a href="#guestbook">Guestbook</a><a href="#contact" data-book-call>Book a call</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title"><strong>Shubham Sutar</strong> designs and builds web products and AI tools, end to end.</h1>
+          <p id="hero-intro">I work across design, front end, back end, and applied AI, and stay with a product from the first prototype through release.</p>
+          <div class="actions">
+            <a class="button primary" href="#work">View work</a>
+            <a class="button" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-stage stage" id="stage-mobius" role="img" aria-label="A slowly turning Möbius strip laid with graphite and silver tiles, with a pulse of blue light running round it" data-cursor="Drag to turn">
+          <img class="stage-poster" src="assets/posters/mobius.webp?v=4" alt="" width="900" height="760">
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Product engineer</dd></div>
+          <div><dt>Based in</dt><dd>Mumbai, <span data-home-clock>India</span></dd></div>
+          <div><dt>Works with</dt><dd>Teams anywhere, remotely</dd></div>
+          <div id="hero-links-row"><dt>Open to</dt><dd>New projects and roles<span class="hero-links" id="hero-links" hidden></span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="work-title"><span class="line"><span>Work</span></span></h2><div class="chips" id="project-filters" role="group" aria-label="Filter projects"></div></div>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="sr-only" id="project-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="toolbox section" id="toolbox" aria-labelledby="toolbox-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="toolbox-title"><span class="line"><span>Capabilities</span></span></h2><p>The four areas I cover, with the tools I use in each.</p></div>
+        <div class="capability-grid" id="capability-grid"></div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <h2 class="lines" id="about-title"><span class="line"><span>About</span></span></h2>
+          <div id="about-text"></div>
+        </div>
+        <div class="panel record-panel"><div class="stage record-stage" id="stage-record" role="img" aria-label="A turntable playing a record whose grooves rise into a mountain range" data-cursor="Drag to turn">
+          <img class="stage-poster" src="assets/posters/record.webp?v=4" alt="" width="760" height="700" loading="lazy">
+        </div></div>
+      </div>
+      <div class="wrap experience" id="experience">
+        <h3>Experience</h3>
+        <ol id="experience-list"></ol>
+      </div>
+    </section>
+
+    <section class="process section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="process-title"><span class="line"><span>How I work</span></span></h2></div>
+        <ol class="steps" id="steps"></ol>
+        <div class="panel clock-row">
+          <div><span class="quiet">Mumbai</span><strong id="home-clock">--:--</strong><span class="quiet" id="home-date"></span></div>
+          <div>
+            <label class="quiet" for="zone">Your time zone</label>
+            <strong id="away-clock">--:--</strong>
+            <select id="zone"><option value="America/Los_Angeles">San Francisco</option><option value="America/New_York">New York</option><option value="Europe/London">London</option><option value="Europe/Berlin">Berlin</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Singapore">Singapore</option><option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option></select>
+          </div>
+          <div class="overlap"><div class="overlap-track" id="overlap-track" aria-hidden="true"></div><p id="overlap-text"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="writing section" id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="writing-title"><span class="line"><span>Writing</span></span></h2><label class="note-search"><span class="sr-only">Search articles</span><input id="note-search" type="search" placeholder="Search articles"></label></div>
+        <ul class="note-list" id="note-list"></ul>
+      </div>
+    </section>
+
+    <section class="uses section" id="uses" aria-labelledby="uses-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="uses-title"><span class="line"><span>Setup</span></span></h2><p>The desk and software behind the work. Type on your keyboard and this one follows.</p></div>
+        <div class="setup-grid">
+          <div class="panel desk-panel"><div class="stage desk-stage" id="stage-desk" role="img" aria-label="A desk with a monitor showing code, a laptop, a keyboard, a coffee mug and a few records" data-cursor="Drag to turn">
+            <img class="stage-poster" src="assets/posters/desk.webp?v=4" alt="" width="1240" height="640" loading="lazy">
+          </div></div>
+          <div class="panel drivers">
+            <div class="stage keycap-stage" id="stage-keycaps" data-cursor="Press a key" aria-hidden="true">
+              <img class="stage-poster" src="assets/posters/keycaps.webp?v=4" alt="" width="640" height="460" loading="lazy">
+            </div>
+            <div class="driver-info">
+              <p id="driver-text" aria-live="polite"><strong>Everyday tools</strong> Press a key to see what each one is for.</p>
+              <ul class="driver-list" id="driver-list"></ul>
+            </div>
+          </div>
+          <div class="panel tools-panel">
+            <div class="chips" id="tool-filters" role="group" aria-label="Filter tools by category"></div>
+            <ul class="tool-list" id="tool-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guestbook section" id="guestbook" aria-labelledby="guestbook-title">
+      <div class="wrap guestbook-grid">
+        <div>
+          <h2 class="lines" id="guestbook-title"><span class="line"><span>Guestbook</span></span></h2>
+          <p class="guestbook-lede">Leave a short note. It will appear here for the next visitor.</p>
+          <p class="quiet" id="wall-count" aria-live="polite"></p>
+          <ul id="wall"></ul>
+        </div>
+        <form class="panel" id="guestbook-form" novalidate>
+          <label for="guest-name">Name</label>
+          <input id="guest-name" name="name" maxlength="32" required autocomplete="nickname">
+          <label for="guest-message">Note <span id="guest-count">180 left</span></label>
+          <textarea id="guest-message" name="message" rows="3" maxlength="180" required></textarea>
+          <div class="trap" aria-hidden="true"><label for="guest-site">Leave this empty</label><input id="guest-site" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="button" type="submit">Post note</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap"><div class="panel contact-panel">
+        <div>
+          <h2 class="lines" id="contact-title"><span class="line"><span>Get in touch</span></span></h2>
+          <p id="contact-availability"></p>
+          <div class="contact-ways" id="contact-ways" hidden></div>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="field-pair">
+            <div><label for="contact-name">Name</label><input id="contact-name" name="name" required maxlength="80" autocomplete="name"></div>
+            <div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+          </div>
+          <label for="contact-kind">About</label>
+          <select id="contact-kind" name="kind"><option value="project">A product or project</option><option value="call">A 30-minute call</option><option value="role">A full-time role</option><option value="speaking">Speaking or writing</option><option value="hello">Something else</option></select>
+          <div id="call-field" hidden><label for="contact-when">Preferred time <span>Include your time zone</span></label><input id="contact-when" name="when" maxlength="160" placeholder="Thursday or Friday, after 3pm London"></div>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required maxlength="4000"></textarea>
+          <div class="trap" aria-hidden="true"><label for="contact-site">Leave this empty</label><input id="contact-site" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="button primary" type="submit">Send message</button>
+        </form>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row wrap">
+      <span>© <span id="year">2026</span> Shubham Sutar</span>
+      <span>No tracking on this site.</span>
+      <a href="#home">Back to top</a>
+    </div>
+    <div class="footer-name" id="footer-name"><p>Shubham Sutar</p></div>
+  </footer>
+
+  <button class="ask-toggle" id="ask-toggle" type="button" aria-expanded="false" aria-controls="ask-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4.500 19.500l1.400-4.300A7.500 7.500 0 1 1 20 11.500Z"/></svg>Ask<span>about my work</span></button>
+  <section class="ask-panel" id="ask-panel" aria-label="Ask about Shubham's work" hidden>
+    <header><strong>Ask about my work</strong><button type="button" id="ask-close" aria-label="Close">Close</button></header>
+    <div class="ask-log" id="ask-log" role="log" aria-live="polite"></div>
+    <div class="ask-ideas" id="ask-ideas"></div>
+    <form id="ask-form"><label class="sr-only" for="ask-input">Your question</label><input id="ask-input" maxlength="500" autocomplete="off" placeholder="Your question"><button class="button primary" type="submit">Ask</button></form>
+  </section>
+
+  <dialog class="reader" id="reader" aria-labelledby="reader-title"><button class="reader-close" type="button" data-close>Close</button><div id="reader-body"></div></dialog>
+  <dialog class="search" id="search" aria-label="Search this portfolio">
+    <input id="search-input" type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" placeholder="Search work, articles, skills, tools" aria-label="Search" autocomplete="off">
+    <div id="search-results" role="listbox" aria-label="Results"></div>
+    <p class="quiet" id="search-hint">For example, “React”, “AI”, or “experience”.</p>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <div class="cursor" id="cursor" popover="manual" aria-hidden="true">
+    <svg class="cursor-ring" viewBox="0 0 100 100"><defs><path id="cursor-path" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1 -78 0"/></defs><circle cx="50" cy="50" r="42" /><text textLength="243" lengthAdjust="spacing"><textPath href="#cursor-path"></textPath></text></svg>
+    <svg class="cursor-core" viewBox="0 0 40 24"><use href="#loop"/></svg>
+  </div>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true"><defs>
+    <linearGradient id="loop-paint" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#6b9bff"/></linearGradient>
+    <g id="loop" fill="none" stroke="url(#loop-paint)" stroke-width="3" stroke-linecap="round"><path d="M22.5 9.2C25.4 5.6 28 4 31 4a8 8 0 0 1 0 16c-8.5 0-13.500-16-22-16a8 8 0 0 0 0 16c3 0 5.600-1.600 8.500-5.200"/></g>
+  </defs></svg>
+  <noscript><p class="wrap">This portfolio needs JavaScript to show projects and articles.</p></noscript>
+</body>
+</html>

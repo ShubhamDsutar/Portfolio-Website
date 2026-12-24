@@ -1,0 +1,603 @@
+{
+  "profile": {
+    "name": "Shubham Sutar",
+    "role": "Product-minded engineer",
+    "location": "Mumbai, India",
+    "timeZone": "Asia/Kolkata",
+    "intro": "I work across design, front end, back end, and applied AI, and stay with a product from the first prototype through release.",
+    "about": [
+      "I am a product-minded engineer based in Mumbai. I make complex systems clear and dependable for the people who use them.",
+      "My work covers the full stack, from product framing and interface design to backend architecture. I care about the details of interaction and about systems that stay reliable after launch.",
+      "Outside work, I spend my time on hiking trails, collecting records, and making good coffee."
+    ],
+    "availability": "Open to product work, engineering roles, and collaborations with teams that value careful execution.",
+    "email": "",
+    "links": {
+      "github": "",
+      "linkedin": "",
+      "x": ""
+    }
+  },
+  "capabilities": [
+    {
+      "category": "Frontend",
+      "title": "Interfaces",
+      "visual": "interface",
+      "body": "Fast, accessible interfaces for web and mobile, taken from design file to production."
+    },
+    {
+      "category": "Backend",
+      "title": "Systems",
+      "visual": "system",
+      "body": "APIs, data models, and background work, designed to hold up under real use."
+    },
+    {
+      "category": "AI & Data",
+      "title": "Applied AI",
+      "visual": "ai",
+      "body": "Retrieval, evaluation, and model features that show their sources and fail safely."
+    },
+    {
+      "category": "Workflow",
+      "title": "Delivery",
+      "visual": "delivery",
+      "body": "Reviewed, tested, and released in small steps, with clear notes along the way."
+    }
+  ],
+  "skills": [
+    {
+      "name": "React",
+      "category": "Frontend"
+    },
+    {
+      "name": "Next.js",
+      "category": "Frontend"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Frontend"
+    },
+    {
+      "name": "CSS architecture",
+      "category": "Frontend"
+    },
+    {
+      "name": "Motion design",
+      "category": "Frontend"
+    },
+    {
+      "name": "React Native",
+      "category": "Frontend"
+    },
+    {
+      "name": "Node.js",
+      "category": "Backend"
+    },
+    {
+      "name": "Python",
+      "category": "Backend"
+    },
+    {
+      "name": "FastAPI",
+      "category": "Backend"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Backend"
+    },
+    {
+      "name": "Drizzle ORM",
+      "category": "Backend"
+    },
+    {
+      "name": "Redis",
+      "category": "Backend"
+    },
+    {
+      "name": "LLM product design",
+      "category": "AI & Data"
+    },
+    {
+      "name": "RAG systems",
+      "category": "AI & Data"
+    },
+    {
+      "name": "Prompt evaluation",
+      "category": "AI & Data"
+    },
+    {
+      "name": "Vector search",
+      "category": "AI & Data"
+    },
+    {
+      "name": "Claude / GPT APIs",
+      "category": "AI & Data"
+    },
+    {
+      "name": "Workflow automation",
+      "category": "AI & Data"
+    },
+    {
+      "name": "Figma",
+      "category": "Workflow"
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "Workflow"
+    },
+    {
+      "name": "Docker",
+      "category": "Workflow"
+    },
+    {
+      "name": "Vercel",
+      "category": "Workflow"
+    },
+    {
+      "name": "Git worktrees",
+      "category": "Workflow"
+    },
+    {
+      "name": "Product thinking",
+      "category": "Workflow"
+    }
+  ],
+  "projects": [
+    {
+      "id": "springboard",
+      "title": "Springboard",
+      "type": "Open-source library",
+      "category": "Open source",
+      "visual": "toast",
+      "description": "A tiny notification library where one toast springs, squashes, and morphs in place instead of stacking up in the corner.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Web Animations",
+        "Next.js"
+      ],
+      "problem": "Most notification systems trade clarity for volume. A quick series of updates creates a stack of competing boxes and pushes the interface around.",
+      "approach": "Keep one persistent toast, animate the transition between states with a spring-inspired motion curve, and make the component easy to theme and test.",
+      "features": [
+        "One toast morphs in place instead of stacking",
+        "Spring motion with squash and stretch",
+        "Safe updates when async results arrive out of order",
+        "Small API with accessible defaults"
+      ],
+      "result": "A focused, reusable interaction pattern that makes success, progress, and error states feel like one coherent conversation.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    },
+    {
+      "id": "keyframe",
+      "title": "Keyframe",
+      "type": "Web app",
+      "category": "Web app",
+      "visual": "typing",
+      "description": "A browser-based typing practice room with live feedback, custom sound, and a quiet interface that makes repetition feel rewarding.",
+      "stack": [
+        "Next.js",
+        "Web Audio API",
+        "PWA",
+        "Motion"
+      ],
+      "problem": "Typing practice can feel like a spreadsheet. The product needed to make the feedback immediate without turning the experience into a noisy game.",
+      "approach": "Build a responsive test loop with per-key audio, lightweight session scoring, and a distraction-free layout that stays usable offline.",
+      "features": [
+        "Multiple modes with live speed and accuracy",
+        "Optional mechanical-key sound profiles",
+        "Per-second rhythm and consistency view",
+        "Installable and usable offline"
+      ],
+      "result": "A tactile practice tool that keeps the useful numbers close and everything else out of the way.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    },
+    {
+      "id": "classroom",
+      "title": "Classroom",
+      "type": "Product platform",
+      "category": "Web app",
+      "visual": "course",
+      "description": "A course platform that gives learners a clear path through each lesson and gives instructors a useful view of what is working.",
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Payments"
+      ],
+      "problem": "Course platforms often make the learner journey feel fragmented, while instructor dashboards hide the few metrics that matter day to day.",
+      "approach": "Treat enrollment, lesson progress, and creator earnings as one well-typed system with simple flows and clear recovery states.",
+      "features": [
+        "Verified checkout and receipt flow",
+        "Progress saved at the lesson level",
+        "Creator tools for courses and earnings",
+        "Rate-limited, validated API endpoints"
+      ],
+      "result": "A calm learning experience for students, backed by practical, trustworthy tools for the people creating the courses.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    },
+    {
+      "id": "pocket-ledger",
+      "title": "Pocket Ledger",
+      "type": "Mobile app",
+      "category": "Mobile",
+      "visual": "ledger",
+      "description": "A personal finance companion that keeps separate wallets honest and makes it easy to understand where the month went.",
+      "stack": [
+        "React Native",
+        "Expo",
+        "Firebase",
+        "TypeScript"
+      ],
+      "problem": "A single rolled-up balance can hide the real state of cash, cards, and savings. People need a quick view without a bookkeeping chore.",
+      "approach": "Model each wallet explicitly, make edits rebalance predictably, and keep the everyday interaction fast enough to use after a purchase.",
+      "features": [
+        "Separate balances for each wallet",
+        "Live sync across devices",
+        "Receipt photos attached to transactions",
+        "Helpful currency conversion context"
+      ],
+      "result": "A small daily habit becomes easier when the numbers are clear, the rules are predictable, and the app stays out of the way.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    },
+    {
+      "id": "foundry",
+      "title": "Foundry",
+      "type": "AI product",
+      "category": "AI",
+      "visual": "pitch",
+      "description": "A pitch room where founders can share early ideas, get structured feedback, and learn from the questions a community asks.",
+      "stack": [
+        "Next.js",
+        "Sanity",
+        "LLM APIs",
+        "Search"
+      ],
+      "problem": "Early feedback is valuable but hard to compare. A blank comment box tends to invite opinions instead of useful, specific critique.",
+      "approach": "Give each pitch a lightweight rubric, validate the model response into a predictable shape, and keep human reactions visible beside it.",
+      "features": [
+        "Structured feedback with clear criteria",
+        "Validated AI output before it is saved",
+        "Editorial preview while content is being shaped",
+        "Search across pitches and notes"
+      ],
+      "result": "A better starting point for discussion: specific enough to be useful, open enough to let a real community lead.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    },
+    {
+      "id": "localconvert",
+      "title": "LocalConvert",
+      "type": "Browser tool",
+      "category": "Open source",
+      "visual": "convert",
+      "description": "A private file converter that processes images, audio, and video locally in the browser — no upload queue, no account.",
+      "stack": [
+        "Next.js",
+        "WebAssembly",
+        "FFmpeg",
+        "Tailwind"
+      ],
+      "problem": "Simple conversion tools often ask people to hand personal files to an unknown server and wait for a round trip.",
+      "approach": "Bring the conversion engine to the browser, make progress and format choices understandable, and explain the privacy tradeoffs plainly.",
+      "features": [
+        "Local processing with WebAssembly",
+        "Image, audio, and video presets",
+        "Clear progress and error recovery",
+        "No account and no upload step"
+      ],
+      "result": "A straightforward utility that can be used in a pinch without making privacy a hidden setting.",
+      "previewUrl": "",
+      "sourceUrl": "",
+      "sample": true
+    }
+  ],
+  "experiences": [
+    {
+      "dates": "2024 — NOW",
+      "role": "Independent Product Engineer",
+      "company": "Small teams · Remote",
+      "summary": "Partnering with early-stage teams to take products from the first useful prototype through launch. I move between product framing, interface design, backend architecture, and the unglamorous details that keep things reliable.",
+      "tags": [
+        "Product strategy",
+        "Full-stack",
+        "AI features",
+        "Shipping"
+      ]
+    },
+    {
+      "dates": "2022 — 2024",
+      "role": "Full-stack Engineer",
+      "company": "Digital product studio · India",
+      "summary": "Built customer-facing web experiences and internal tools across a range of industries. Learned to balance a thoughtful UI with the data model, deployment path, and team habits underneath it.",
+      "tags": [
+        "React",
+        "Node.js",
+        "Design systems",
+        "Performance"
+      ]
+    },
+    {
+      "dates": "ALWAYS ON",
+      "role": "Open-source & experiments",
+      "company": "Independent practice",
+      "summary": "Small libraries, useful experiments, and the occasional deep dive. Making in public is a good way to sharpen the work and leave something useful behind.",
+      "tags": [
+        "Open source",
+        "Writing",
+        "Learning in public"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "title": "Define the problem",
+      "body": "I begin with the people, constraints, and outcomes involved, and agree what success looks like before choosing any tools."
+    },
+    {
+      "title": "Prototype and decide",
+      "body": "Prototypes, small releases, and clear writing make decisions visible while change is still inexpensive."
+    },
+    {
+      "title": "Release and improve",
+      "body": "I build for real conditions, make failures easy to see, and stay involved after launch."
+    }
+  ],
+  "articles": [
+    {
+      "id": "small-details",
+      "date": "NOV 12, 2026",
+      "read": "6 MIN READ",
+      "title": "The small details that make software feel fast",
+      "excerpt": "Perceived speed is a product decision. A few notes on feedback, waiting states, and the quiet work of making a system feel responsive.",
+      "tags": [
+        "Product craft",
+        "Frontend"
+      ],
+      "symbol": "↗",
+      "featured": true,
+      "body": [
+        "A fast product is not only a product with a low number in a performance report. It is one that keeps the user oriented while work is happening and lets them feel the system responding to them.",
+        "That feeling comes from details: a button acknowledging a click immediately, a skeleton that reflects the shape of the content, a save state that does not interrupt a thought, and a useful explanation when something takes longer than expected.",
+        "The goal is not to hide latency with a spinner. It is to make the time meaningful. Show what is happening, preserve the user’s intent, and give the interface a clear next state.",
+        "When I work on a product, I like to look for these moments before reaching for another optimization. They are small, but they compound into trust."
+      ]
+    },
+    {
+      "id": "llm-interfaces",
+      "date": "OCT 28, 2026",
+      "read": "8 MIN READ",
+      "title": "Designing interfaces around uncertain AI",
+      "excerpt": "A model response is not a deterministic API response. The UI should make room for confidence, correction, and human judgment.",
+      "tags": [
+        "AI",
+        "Interface design"
+      ],
+      "symbol": "◌",
+      "body": [
+        "The most important interaction in an AI feature is rarely the prompt box. It is the moment after the model has answered and the person has to decide what to do with it.",
+        "Good interfaces make uncertainty legible. They separate generated suggestions from saved facts, explain what context was used, and give people an easy way to correct a result without starting over.",
+        "A useful AI product gives the user control over the boundary between automation and judgment. That boundary should be designed, not left to a disclaimer."
+      ]
+    },
+    {
+      "id": "good-defaults",
+      "date": "SEP 09, 2026",
+      "read": "5 MIN READ",
+      "title": "Good defaults are a form of kindness",
+      "excerpt": "Defaults carry the weight of a product’s assumptions. Thoughtful ones help people make progress before they know every setting.",
+      "tags": [
+        "Product thinking",
+        "Systems"
+      ],
+      "symbol": "✳",
+      "body": [
+        "Every product has defaults, whether or not anyone chose them intentionally. They decide what happens when a person is in a hurry, unsure, or simply trying the product for the first time.",
+        "A good default is not a universal answer. It is a careful starting point: easy to understand, safe to change, and aligned with the most common useful path.",
+        "I think of defaults as a small act of hospitality. They make the first visit feel considered while keeping the door open for a different way of working."
+      ]
+    },
+    {
+      "id": "docs-as-product",
+      "date": "AUG 14, 2026",
+      "read": "7 MIN READ",
+      "title": "Documentation is part of the product",
+      "excerpt": "Notes, examples, and runbooks shape the experience of the next person who has to understand what you shipped.",
+      "tags": [
+        "Engineering",
+        "Collaboration"
+      ],
+      "symbol": "Aa",
+      "body": [
+        "Documentation is often treated like a receipt for work that has already happened. I find it more useful to treat writing as one of the tools that makes the work possible.",
+        "A short decision note can reveal a hidden assumption. A good example can expose an awkward API before it becomes permanent. A runbook can turn an incident from a mystery into a sequence of clear actions.",
+        "Write for the person who will arrive later — including future you. Keep the useful context close to the work, and let the document evolve with the system."
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Next.js",
+      "category": "Build",
+      "icon": "N",
+      "description": "A pragmatic framework for product interfaces and full-stack web apps.",
+      "url": "https://nextjs.org/"
+    },
+    {
+      "name": "React",
+      "category": "Build",
+      "icon": "◉",
+      "description": "Composable interfaces with a strong ecosystem and a clear mental model.",
+      "url": "https://react.dev/"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Build",
+      "icon": "TS",
+      "description": "Useful constraints that make changes safer across a codebase.",
+      "url": "https://www.typescriptlang.org/"
+    },
+    {
+      "name": "Figma",
+      "category": "Design",
+      "icon": "◈",
+      "description": "Where I explore the shape of an interaction before it becomes code.",
+      "url": "https://www.figma.com/"
+    },
+    {
+      "name": "Zed",
+      "category": "Design",
+      "icon": "Z",
+      "description": "A fast, focused editor for long stretches of deep work.",
+      "url": "https://zed.dev/"
+    },
+    {
+      "name": "Linear",
+      "category": "Plan",
+      "icon": "L",
+      "description": "Project tracking that stays close to the pace of a small team.",
+      "url": "https://linear.app/"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Build",
+      "icon": "PG",
+      "description": "A reliable relational foundation for the things that matter.",
+      "url": "https://www.postgresql.org/"
+    },
+    {
+      "name": "Claude Code",
+      "category": "AI",
+      "icon": "✳",
+      "description": "A pair-programming tool for exploring and moving through code.",
+      "url": "https://claude.ai/code"
+    },
+    {
+      "name": "GitHub",
+      "category": "Plan",
+      "icon": "⌘",
+      "description": "The home for version history, reviews, and small open-source ideas.",
+      "url": "https://github.com/"
+    },
+    {
+      "name": "Ghostty",
+      "category": "Build",
+      "icon": "⌁",
+      "description": "A terminal that feels quick and stays out of the way.",
+      "url": "https://ghostty.org/"
+    },
+    {
+      "name": "Docker",
+      "category": "Build",
+      "icon": "▣",
+      "description": "Reproducible environments for local work and deployments.",
+      "url": "https://www.docker.com/"
+    },
+    {
+      "name": "Notion",
+      "category": "Plan",
+      "icon": "N",
+      "description": "Shared notes and project context when a team needs a common page.",
+      "url": "https://www.notion.so/"
+    },
+    {
+      "name": "Vercel",
+      "category": "Ship",
+      "icon": "▲",
+      "description": "A smooth path from a pull request to a production preview.",
+      "url": "https://vercel.com/"
+    },
+    {
+      "name": "Playwright",
+      "category": "Ship",
+      "icon": "◌",
+      "description": "Browser tests that protect the important user journeys.",
+      "url": "https://playwright.dev/"
+    },
+    {
+      "name": "Obsidian",
+      "category": "Plan",
+      "icon": "⬡",
+      "description": "Local-first notes for thoughts that should stay connected.",
+      "url": "https://obsidian.md/"
+    },
+    {
+      "name": "Raycast",
+      "category": "Plan",
+      "icon": "✳",
+      "description": "A keyboard-first launcher for the little things I repeat all day.",
+      "url": "https://www.raycast.com/"
+    },
+    {
+      "name": "Spotify",
+      "category": "Reset",
+      "icon": "♫",
+      "description": "A low-key soundtrack for the parts that need focus.",
+      "url": "https://open.spotify.com/"
+    },
+    {
+      "name": "1Password",
+      "category": "Ship",
+      "icon": "▣",
+      "description": "A calmer way to keep credentials and keys where they belong.",
+      "url": "https://1password.com/"
+    }
+  ],
+  "logos": {
+    "React": "react",
+    "React Native": "react",
+    "Next.js": "nextdotjs",
+    "TypeScript": "typescript",
+    "CSS architecture": "css3",
+    "Node.js": "nodedotjs",
+    "Python": "python",
+    "FastAPI": "fastapi",
+    "PostgreSQL": "postgresql",
+    "Drizzle ORM": "drizzle",
+    "Redis": "redis",
+    "Claude Code": "anthropic",
+    "Claude / GPT APIs": [
+      "anthropic",
+      "openai"
+    ],
+    "Figma": "figma",
+    "GitHub Actions": "githubactions",
+    "Docker": "docker",
+    "Vercel": "vercel",
+    "Git worktrees": "git",
+    "Zed": "zedindustries",
+    "Linear": "linear",
+    "GitHub": "github",
+    "Ghostty": "ghostty",
+    "Notion": "notion",
+    "Playwright": "playwright",
+    "Obsidian": "obsidian",
+    "Raycast": "raycast",
+    "Spotify": "spotify",
+    "1Password": "1password",
+    "Expo": "expo",
+    "Firebase": "firebase",
+    "Sanity": "sanity",
+    "WebAssembly": "webassembly",
+    "FFmpeg": "ffmpeg",
+    "Tailwind": "tailwindcss",
+    "LLM APIs": [
+      "anthropic",
+      "openai"
+    ]
+  },
+  "pinnedNotes": [
+    {
+      "name": "Shubham",
+      "message": "Thank you for visiting. Good work grows in good company."
+    }
+  ]
+}

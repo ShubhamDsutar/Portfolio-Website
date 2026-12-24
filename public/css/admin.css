@@ -1,0 +1,16 @@
+.admin { padding-block: clamp(32px, 6vw, 72px); }
+.admin h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; }
+.admin h2 { margin: 48px 0 16px; font-size: 1.75rem; max-width: none; }
+.admin header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+#login { max-width: 400px; margin: 12vh auto 0; }
+.admin li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; padding: 22px 0; border-top: 1px solid var(--line); }
+.admin li p { max-width: 70ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin li strong { color: var(--ink); }
+.admin li.unread { box-shadow: -20px 0 0 -17px var(--accent); }
+.admin li .meta { margin-bottom: 8px; }
+.admin li .actions { align-content: start; }
+.admin li button { min-height: 40px; padding: 0 15px; border: 1px solid var(--line-strong); border-radius: 99px; background: none; }
+.admin li button:hover { background: var(--panel-3); }
+.admin li button.danger { color: #ffa3b0; }
+.admin li.empty { display: block; }
+@media (max-width: 700px) { .admin li { grid-template-columns: minmax(0, 1fr); } }
