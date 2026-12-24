@@ -1,0 +1,110 @@
+/* Desk scene, keycaps and tools. */
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.desk-panel {
+  overflow: hidden;
+  background: radial-gradient(70% 90% at 50% 10%, #26282d, var(--panel) 78%);
+}
+.desk-stage {
+  height: 100%;
+  min-height: 440px;
+}
+.drivers {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 22px 20px;
+}
+.keycap-stage {
+  aspect-ratio: 1.3;
+  margin-inline: -14px;
+}
+.driver-info {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+}
+.driver-info p {
+  min-height: 6.4em;
+}
+.driver-info strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.driver-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.driver-list button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.driver-list button:hover,
+.driver-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.tools-panel {
+  grid-column: 1 / -1;
+  padding: 14px;
+}
+.tools-panel .chips {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  background: var(--bg);
+}
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.tool-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.tool-list a > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.tool-list a:hover {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+}
+.tool-list .logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.tool-list .logo img {
+  width: 16px;
+  height: 16px;
+}

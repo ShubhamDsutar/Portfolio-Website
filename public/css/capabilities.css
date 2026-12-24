@@ -1,0 +1,371 @@
+/* The four capability cards and their illustrations. */
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+.capability {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.capability:nth-child(2),
+.capability:nth-child(3) {
+  grid-column: span 7;
+}
+.capability h3 {
+  margin-top: 22px;
+}
+.capability > p {
+  max-width: 52ch;
+  margin: 4px 0 18px;
+}
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.skill-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vignette {
+  display: grid;
+  place-items: center;
+  height: 238px;
+  margin: -16px -16px 0;
+  border-radius: 12px;
+  background: #111214 radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.2px) 0 0 / 20px 20px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.vg-ui {
+  width: min(82%, 300px);
+  padding: 6px 16px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+.vg-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.vg-switch {
+  position: relative;
+  width: 36px;
+  height: 21px;
+  border-radius: 99px;
+  background: #3b3e44;
+}
+.vg-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+}
+.is-playing .vg-switch {
+  animation: switch 6s infinite var(--d, 0.6s) both;
+}
+.is-playing .vg-switch::after {
+  animation: knob 6s infinite var(--d, 0.6s) var(--ease) both;
+}
+.vg-row:nth-child(2) i {
+  --d: 1.2s;
+}
+.vg-row:nth-child(3) i {
+  --d: 1.8s;
+}
+@keyframes switch {
+  0%,
+  100% {
+    background: #3b3e44;
+  }
+  5%,
+  72% {
+    background: var(--accent);
+  }
+  78% {
+    background: #3b3e44;
+  }
+}
+@keyframes knob {
+  0%,
+  100% {
+    translate: 0;
+  }
+  5%,
+  72% {
+    translate: 15px 0;
+  }
+  78% {
+    translate: 0;
+  }
+}
+.vg-save {
+  position: relative;
+  height: 36px;
+  margin-top: 14px;
+  border-radius: 9px;
+  background: #e6e8ec;
+  color: #111214;
+  overflow: hidden;
+}
+.vg-save b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.vg-save b + b {
+  opacity: 0;
+}
+.is-playing .vg-save b {
+  animation: out 6s infinite both;
+}
+.is-playing .vg-save b + b {
+  animation-name: in;
+}
+@keyframes out {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  49%,
+  76% {
+    opacity: 0;
+  }
+  79%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes in {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  49%,
+  76% {
+    opacity: 1;
+  }
+  79%,
+  100% {
+    opacity: 0;
+  }
+}
+.vg-system {
+  width: min(94%, 500px);
+  height: auto;
+  font: 500 14px var(--font);
+}
+.vg-system rect {
+  fill: var(--panel-2);
+  stroke: rgba(255, 255, 255, 0.17);
+}
+.vg-system text {
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.vg-system path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.vg-system .wire path {
+  stroke: rgba(255, 255, 255, 0.17);
+}
+.vg-system .pulse path {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 16;
+}
+.is-playing .pulse path {
+  animation: travel 4.4s var(--wait, 0s) infinite linear;
+}
+.pulse path:nth-child(2) {
+  --wait: 0.7s;
+}
+.pulse path:nth-child(3) {
+  --wait: 0.7s;
+}
+.pulse path:nth-child(4) {
+  --wait: 1.4s;
+}
+.pulse path:nth-child(5) {
+  --wait: 2.1s;
+}
+@keyframes travel {
+  0% {
+    stroke-dashoffset: 16;
+  }
+  17%,
+  100% {
+    stroke-dashoffset: -78;
+  }
+}
+.vg-ai {
+  width: min(86%, 430px);
+}
+.vg-q {
+  width: fit-content;
+  margin-left: auto;
+  padding: 8px 14px;
+  border-radius: 12px 12px 3px;
+  background: var(--panel-3);
+  color: var(--ink);
+}
+.vg-src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 12px;
+}
+.vg-src span {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--quiet);
+}
+.vg-a {
+  color: var(--ink);
+  line-height: 1.6;
+}
+.vg-a sup {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(107, 155, 255, 0.2);
+  color: #a9c4ff;
+  font-size: 0.75rem;
+}
+.is-playing .vg-src span:nth-child(-n + 2) {
+  animation: found 7s infinite both;
+}
+.is-playing .vg-src span:nth-child(2) {
+  animation-delay: 0.35s;
+}
+@keyframes found {
+  0%,
+  14% {
+    border-color: var(--line-strong);
+    color: var(--quiet);
+  }
+  18%,
+  92% {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  100% {
+    border-color: var(--line-strong);
+    color: var(--quiet);
+  }
+}
+.is-playing .vg-a > * {
+  animation: say 7s var(--wait, 0s) infinite both;
+}
+.vg-a > :nth-child(2) {
+  --wait: 0.5s;
+}
+.vg-a > :nth-child(3) {
+  --wait: 0.9s;
+}
+.vg-a > :nth-child(4) {
+  --wait: 1.4s;
+}
+@keyframes say {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  30%,
+  80% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+.vg-ci {
+  width: min(80%, 260px);
+}
+.vg-ci li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px 0;
+  color: var(--ink);
+}
+.vg-ci i {
+  position: relative;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #565a62;
+  border-radius: 50%;
+  background: #111214;
+}
+.vg-ci i::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19' fill='none' stroke='%230f1012' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.800 9.800 2.500 2.500 5-5.300'/%3E%3C/svg%3E")
+    center / contain;
+}
+.vg-ci li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 9px;
+  width: 1.5px;
+  height: 18px;
+  background: #3b3e44;
+}
+.is-playing .vg-ci i::after {
+  animation: tick 7s var(--wait, 0s) infinite both;
+}
+.vg-ci li:nth-child(2) i::after {
+  --wait: 0.7s;
+}
+.vg-ci li:nth-child(3) i::after {
+  --wait: 1.4s;
+}
+.vg-ci li:nth-child(4) i::after {
+  --wait: 2.1s;
+}
+.vg-ci li:nth-child(5) i::after {
+  --wait: 2.8s;
+}
+@keyframes tick {
+  0%,
+  6% {
+    scale: 0;
+  }
+  10%,
+  58% {
+    scale: 1;
+  }
+  60%,
+  100% {
+    scale: 0;
+  }
+}

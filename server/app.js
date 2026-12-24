@@ -48,7 +48,7 @@ export function createApp({ config, db, assistant, mailer = createMailer(config.
   // Link previews need absolute addresses, so fill those in when SITE_URL is set.
   app.get(['/', '/index.html'], (req, res) => {
     let html = readFileSync(path.join(publicDir, 'index.html'), 'utf8');
-    if (config.siteUrl) html = html.replace('content="/assets/og.jpg?v=4"', `content="${config.siteUrl}/assets/og.jpg?v=4"`).replace('</title>', `</title>\n  <link rel="canonical" href="${config.siteUrl}/">\n  <meta property="og:url" content="${config.siteUrl}/">`);
+    if (config.siteUrl) html = html.replace('content="/assets/og.jpg', `content="${config.siteUrl}/assets/og.jpg`).replace('</title>', `</title>\n  <link rel="canonical" href="${config.siteUrl}/">\n  <meta property="og:url" content="${config.siteUrl}/">`);
     res.set('cache-control', 'no-cache').type('html').send(html);
   });
   app.use(express.static(publicDir, {

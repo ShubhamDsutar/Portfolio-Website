@@ -41,21 +41,30 @@ Use a host that runs a Node server and keeps files on disk (Render or Railway wi
 ## Where things are
 
 ```
-public/              what the browser loads
-  data/content.json  all your content
-  css/site.css       one stylesheet; colours and fonts are at the top
-  js/cursor.js       the circular text cursor
-  js/scenes/         the four 3D scenes: mobius, keycaps, record, desk
-  vendor/            Three.js r188 (MIT), and the React Bits licence
-  js/scenes/shape-waves.js  the animated name in the footer
-  js/specular.js     the lit edge on buttons
-server/              Express API, SQLite storage, assistant, email
-test/                API tests
-_original/           earlier versions of the site; delete it when you're happy
+public/                what the browser loads
+  index.html           the page; admin.html is your inbox, 404.html the error page
+  data/content.json    all your content: projects, jobs, articles, skills, tools
+  css/                 one file per part of the page
+    base.css           colours, font, page defaults (start here)
+    components.css     buttons, panels, filters: anything used in several sections
+    header, hero, work, capabilities, about, setup, contact
+    overlays.css       assistant, dialogs, toasts, cursor
+    responsive.css     phones and tablets, reduced motion; loaded last
+  js/
+    main.js            starts everything
+    sections/          fills in and runs parts of the page: render, dialogs, forms, assistant, clocks
+    effects/           cursor, headline motion, button edge light, footer name
+    scenes/            the four 3D scenes, and the stage they share
+  assets/ fonts/       images, brand icons, typeface
+  vendor/              Three.js r188 (MIT), and the React Bits licence
+server/                Express API, SQLite storage, assistant, email
+test/                  API tests (npm test)
+storage/               your live database: messages and guestbook notes. Never commit it.
+_archive/              older versions and screenshots. The site doesn't use it; delete it whenever you like.
 ```
 
-- **Colours:** graphite and one blue accent, set once at the top of `public/css/site.css`. The 3D scenes read the same values, so changing `--accent` or the `--render-` greys there recolours them too. The stills in `public/assets/posters` are pictures and keep the old colours.
-- **Motion:** `public/js/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
+- **Colours:** graphite and one blue accent, set once at the top of `public/css/base.css`. The 3D scenes read the same values, so changing `--accent` or the `--render-` greys there recolours them too. The stills in `public/assets/posters` are pictures and keep the old colours.
+- **Motion:** `public/js/effects/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
 - **Cursor wording:** add `data-cursor="Your words"` to any element.
 - **3D:** every scene is built in code, loads only when it's near the screen, and pauses when it's off it. A still image shows while it loads, or if the device can't run WebGL. Visitors who ask for reduced motion get still scenes they can turn by hand.
 

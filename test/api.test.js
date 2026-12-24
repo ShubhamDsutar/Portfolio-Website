@@ -133,6 +133,25 @@ describe('assistant with a model', () => {
   });
 });
 
+test('link previews use the full address once SITE_URL is set', async () => {
+  const app = await start({ SITE_URL: 'https://example.com' });
+  try {
+    const html = await (await app.call('/')).text();
+    assert.match(html, /property="og:image" content="https:\/\/example\.com\/assets\/og\.jpg/);
+    assert.match(html, /rel="canonical" href="https:\/\/example\.com\/"/);
+  } finally { app.stop(); }
+});
+
+test('every stylesheet and script a page asks for exists', async () => {
+  const app = await start();
+  try {
+    for (const page of ['/', '/admin.html', '/404.html']) {
+      const html = await (await app.call(page)).text();
+      for (const [, url] of html.matchAll(/(?:src|href)="(\/?(?:css|js)\/[^"]+)"/g)) assert.equal((await app.call('/' + url.replace(/^\//, ''))).status, 200, `${page} asks for ${url}`);
+    }
+  } finally { app.stop(); }
+});
+
 test('index answers stay on topic', () => {
   const ask = (q) => answerFromIndex(content, q);
   assert.match(ask('Tell me about LocalConvert'), /sample entry/);

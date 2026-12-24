@@ -1,4 +1,9 @@
 node_modules/
 .env
+
+# Your live database: visitors' messages and email addresses
 storage/
-_original/
+
+# Old versions and screenshots
+_archive/
+Claude outputs/

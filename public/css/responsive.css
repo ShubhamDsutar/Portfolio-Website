@@ -1,0 +1,158 @@
+/* Smaller screens, then reduced motion. Loaded last, because it adjusts the files before it. */
+
+@media (max-width: 1080px) {
+  .search-button span,
+  .search-button kbd {
+    display: none;
+  }
+  .search-button {
+    padding: 0 11px;
+  }
+  .tool-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .setup-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-stage {
+    min-height: 0;
+    height: 50vw;
+  }
+  .drivers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .driver-info {
+    margin: 0;
+  }
+}
+@media (max-width: 860px) {
+  .nav,
+  .nav-book {
+    display: none;
+  }
+  .menu-toggle {
+    display: grid;
+    margin-right: -10px;
+  }
+  .hero-grid,
+  .about-grid,
+  .guestbook-grid,
+  .contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-grid {
+    min-height: 0;
+  }
+  .hero-stage {
+    order: -1;
+    min-height: 0;
+    height: min(78vw, 46svh);
+    margin: 0;
+  }
+  .hero h1 {
+    font-size: min(21.4vw, 9.5rem);
+  }
+  .hero-copy {
+    padding-block: 4px 32px;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .capability:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  .experience li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .clock-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .overlap {
+    grid-column: 1 / -1;
+  }
+  .note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .project-grid,
+  .drivers,
+  .field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-pair {
+    gap: 0;
+  }
+  .contact form > .field-pair > div + div label {
+    margin-top: 14px;
+  }
+  .project-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview {
+    height: 240px;
+  }
+  .preview .window {
+    width: 84%;
+  }
+  .tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-stage {
+    height: 68vw;
+  }
+  .driver-info p {
+    min-height: 0;
+  }
+  .note-search,
+  .note-search input {
+    width: 100%;
+  }
+  .capability {
+    padding: 20px;
+  }
+  .vignette {
+    margin: -12px -12px 0;
+  }
+  .ask-toggle span {
+    display: none;
+  }
+  .ask-toggle,
+  .ask-panel {
+    right: 14px;
+    bottom: 14px;
+  }
+  .footer-row {
+    grid-template-columns: 1fr auto;
+  }
+  .to-top {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .overlap-track {
+    gap: 2px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

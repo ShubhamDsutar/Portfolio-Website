@@ -4,7 +4,7 @@ import * as THREE from '../../vendor/three.js';
 
 export { THREE };
 
-// The scenes use the page's own palette: change it in css/site.css and the 3D follows.
+// The scenes use the page's own palette: change it in css/base.css and the 3D follows.
 const token = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 export const COLOR = {
   night: token('--bg', '#0f1012'), slate: token('--render-dark', '#2a2c31'), cobalt: token('--render-mid', '#4a4e57'),
@@ -37,13 +37,6 @@ function studioEnvironment(renderer, intensity = 1) {
   room.traverse((node) => { node.geometry?.dispose(); node.material?.dispose(); });
   pmrem.dispose();
   return texture;
-}
-
-export function webglAvailable() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2'));
-  } catch { return false; }
 }
 
 /**

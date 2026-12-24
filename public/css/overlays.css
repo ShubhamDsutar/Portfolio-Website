@@ -1,0 +1,417 @@
+/* Things that sit on top of the page: assistant, dialogs, toasts, cursor. */
+
+.ask-toggle {
+  --edge: #ffffff;
+  --edge-rest: #62666e;
+  isolation: isolate;
+  position: fixed;
+  z-index: 100;
+  right: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px 0 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  background: #232529;
+  color: var(--ink);
+  font-weight: 550;
+  box-shadow: 0 18px 36px -14px #000;
+  transition:
+    background-color 0.2s,
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.site-header:not(.is-scrolled) ~ .ask-toggle {
+  opacity: 0;
+  visibility: hidden;
+}
+.ask-toggle.is-tucked {
+  opacity: 0;
+  visibility: hidden;
+}
+.ask-toggle:hover {
+  background: var(--panel-3);
+}
+.ask-toggle svg {
+  width: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.ask-toggle span {
+  margin-left: -4px;
+}
+.ask-toggle[aria-expanded="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.ask-panel {
+  position: fixed;
+  z-index: 115;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(400px, 100vw - 28px);
+  height: min(580px, 100svh - 100px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #18191c;
+  box-shadow: 0 40px 90px -20px #000;
+  overflow: hidden;
+  animation: open 0.25s var(--ease);
+}
+@keyframes open {
+  from {
+    translate: 0 12px;
+    opacity: 0;
+  }
+}
+.ask-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ask-panel header strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ask-panel header button,
+.reader-close {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-3);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+.ask-panel header button:hover,
+.reader-close:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ask-log > div {
+  max-width: 94%;
+  color: var(--soft);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ask-log .you {
+  align-self: flex-end;
+  padding: 8px 14px;
+  border-radius: 13px 13px 4px;
+  background: var(--panel-3);
+  color: var(--ink);
+}
+.ask-log .is-waiting::after {
+  content: "Looking that up";
+  color: var(--quiet);
+}
+.ask-ideas {
+  display: grid;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+.ask-ideas button {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.ask-ideas button:hover {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+}
+#ask-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+#ask-form .button {
+  margin: 0;
+}
+
+dialog {
+  border: 1px solid var(--line-strong);
+  background: #16171a;
+  color: var(--soft);
+}
+dialog::backdrop {
+  background: rgba(6, 7, 8, 0.72);
+  backdrop-filter: blur(6px);
+}
+.search[open] {
+  animation: open 0.25s var(--ease);
+}
+.reader::backdrop {
+  animation: veil 0.35s;
+  transition: opacity 0.25s;
+}
+.reader.is-closing::backdrop {
+  opacity: 0;
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+.reader {
+  width: min(820px, 100% - 28px);
+  max-width: none;
+  max-height: calc(100svh - 44px);
+  padding: 0;
+  border-radius: 22px;
+  overscroll-behavior: contain;
+}
+.reader-close {
+  position: sticky;
+  z-index: 2;
+  top: 14px;
+  float: right;
+  margin: 14px 14px 0 0;
+}
+#reader-body {
+  padding: clamp(20px, 5vw, 60px);
+}
+#reader-body h2 {
+  max-width: 20ch;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+}
+#reader-body h3 {
+  margin: 30px 0 6px;
+}
+#reader-body p {
+  max-width: 66ch;
+}
+#reader-body .lede {
+  margin: 12px 0 18px;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+#reader-body .sample-note {
+  max-width: none;
+  margin-top: 16px;
+  padding: 11px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--panel-2);
+}
+#reader-body .preview {
+  height: clamp(220px, 34vw, 310px);
+  margin-bottom: 28px;
+}
+#reader-body .features {
+  max-width: 66ch;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+#reader-body .features li {
+  margin-top: 5px;
+}
+#reader-body .features ::marker {
+  color: var(--accent);
+}
+#reader-body .project-links {
+  margin-top: 26px;
+}
+#reader-body .article {
+  margin-top: 24px;
+  font-size: 1.125rem;
+  line-height: 1.72;
+}
+#reader-body .article p + p {
+  margin-top: 1.1em;
+}
+.search {
+  width: min(640px, 100% - 28px);
+  max-width: none;
+  margin-top: min(16vh, 130px);
+  padding: 8px;
+  border-radius: 20px;
+}
+.search input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  outline: none;
+}
+#search-results {
+  display: grid;
+  max-height: 54vh;
+  overflow-y: auto;
+}
+#search-results button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+}
+#search-results button[aria-selected="true"] {
+  background: var(--panel-3);
+}
+#search-results strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+#search-results span {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+#search-results small {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search p {
+  padding: 8px 14px 12px;
+}
+.toasts {
+  position: fixed;
+  z-index: 200;
+  left: 50%;
+  bottom: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.toast {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #111214;
+  font-weight: 550;
+  box-shadow: 0 20px 40px -16px #000;
+  animation: open 0.25s var(--ease);
+  transition: opacity 0.3s;
+}
+.toast.is-leaving {
+  opacity: 0;
+}
+
+/* Cursor: a slow ring of text around the site's loop mark */
+.cursor {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.has-cursor .cursor {
+  display: block;
+}
+.cursor-ring,
+.cursor-core {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  will-change: translate, rotate;
+}
+.cursor-ring {
+  --size: 80px;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  transition:
+    opacity 0.35s,
+    scale 0.35s var(--ease);
+}
+.cursor-ring circle {
+  fill: none;
+  stroke: rgba(15, 16, 18, 0.8);
+  stroke-width: 14;
+}
+.cursor-ring text {
+  fill: #f3f4f5;
+  font: 550 9px var(--font);
+  transition: fill 0.25s;
+}
+.cursor-core {
+  width: 22px;
+  height: 13px;
+  margin: -6.5px 0 0 -11px;
+  filter: drop-shadow(0 0 1px #0f1012) drop-shadow(0 0 1px #0f1012);
+  transition:
+    scale 0.35s var(--ease),
+    opacity 0.2s;
+}
+.cursor.is-link .cursor-ring {
+  scale: 1.12;
+}
+.cursor.is-link .cursor-ring text {
+  fill: #b9ceff;
+}
+.cursor.is-control .cursor-ring {
+  scale: 1.5;
+}
+.cursor.is-control .cursor-core {
+  scale: 0.5;
+}
+.cursor.is-down .cursor-ring {
+  scale: 0.95;
+}
+.cursor.is-idle:not(.is-link) .cursor-ring {
+  opacity: 0.25;
+}
+.cursor.is-text .cursor-ring,
+.cursor.is-text .cursor-core,
+.cursor.is-gone .cursor-ring,
+.cursor.is-gone .cursor-core {
+  opacity: 0;
+}
+.has-cursor,
+.has-cursor *,
+.has-cursor *::before,
+.has-cursor *::after {
+  cursor: none !important;
+}
+.has-cursor :is(input:not([type="submit"], [type="checkbox"]), textarea) {
+  cursor: text !important;
+}
+.has-cursor select {
+  cursor: auto !important;
+}

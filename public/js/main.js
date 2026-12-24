@@ -1,12 +1,12 @@
 import { $, $$ } from './util.js';
-import { renderAll, initDrivers } from './render.js';
-import { initDialogs } from './dialogs.js';
-import { initGuestbook, initContact } from './forms.js';
-import { initAssistant } from './assistant.js';
-import { initClocks } from './clocks.js';
-import { initCursor } from './cursor.js';
-import { initMotion } from './motion.js';
-import { initSpecular } from './specular.js';
+import { renderAll, initDrivers } from './sections/render.js';
+import { initDialogs } from './sections/dialogs.js';
+import { initGuestbook, initContact } from './sections/forms.js';
+import { initAssistant } from './sections/assistant.js';
+import { initClocks } from './sections/clocks.js';
+import { initCursor } from './effects/cursor.js';
+import { initMotion } from './effects/motion.js';
+import { initSpecular } from './effects/specular.js';
 
 function initHeader() {
   const more = $('#more-toggle'), menu = $('#more-menu'), burger = $('#menu-toggle'), mobile = $('#mobile-menu');
@@ -68,7 +68,7 @@ function initFooterName() {
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    import('./scenes/shape-waves.js').then((m) => m.mountShapeWaves(host, { text: $('p', host).textContent })).catch((error) => { host.classList.remove('is-live'); console.warn('Footer animation unavailable, keeping the plain name.', error); });
+    import('./effects/shape-waves.js').then((m) => m.mountShapeWaves(host, { text: $('p', host).textContent })).catch((error) => { host.classList.remove('is-live'); console.warn('Footer animation unavailable, keeping the plain name.', error); });
   }, { rootMargin: '400px' });
   near.observe(host);
   // The Ask button would sit on top of the last letters, so it steps aside here.

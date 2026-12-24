@@ -1,0 +1,200 @@
+/* Guestbook, forms, contact panel and footer. */
+
+.guestbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.guestbook-lede {
+  margin: 8px 0 22px;
+}
+.guestbook form {
+  padding: 8px 22px 22px;
+}
+#wall {
+  margin-top: 8px;
+}
+.guest-note {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.guest-note p {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.guest-note footer {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+.guest-note footer strong {
+  color: var(--soft);
+  font-weight: 500;
+}
+.guest-note.is-new {
+  animation: sign 1.4s var(--ease);
+}
+@keyframes sign {
+  from {
+    background: rgba(107, 155, 255, 0.2);
+    opacity: 0;
+  }
+}
+form label {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+form label span {
+  color: var(--quiet);
+  font-weight: 400;
+}
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: #111214;
+  color: var(--ink);
+}
+form input,
+form select {
+  min-height: 48px;
+}
+form textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+form :is(input, textarea, select):focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(107, 155, 255, 0.2);
+  outline-offset: 0;
+}
+form [aria-invalid="true"] {
+  border-color: #ff8f9c;
+}
+form .button {
+  margin-top: 18px;
+}
+.form-error {
+  margin-top: 12px;
+  color: #ffa9b3;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 6vw, 88px);
+  padding: clamp(22px, 4.6vw, 64px);
+  background: radial-gradient(80% 120% at 0 0, #26282d, var(--panel) 65%);
+}
+.contact-panel h2 {
+  font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+}
+.contact-panel > div p {
+  max-width: 38ch;
+  margin-top: 16px;
+  font-size: 1.0625rem;
+}
+.contact-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 22px;
+}
+.contact-ways button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.contact form > .field-pair label {
+  margin-top: 0;
+}
+.sent {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 300px;
+  padding: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: #111214;
+  animation: settle 0.5s var(--ease);
+}
+.sent h3 {
+  font-size: 1.75rem;
+}
+.contact-panel .sent p {
+  margin: 0;
+}
+.footer-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 32px;
+  padding-block: 24px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+/* The name: plain large type until (or unless) the animated field takes over */
+.footer-name {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 18vw;
+  overflow: hidden;
+}
+.footer-name p {
+  color: #33363c;
+  margin-bottom: -0.235em;
+  font-size: 12.8vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.footer-name canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.16) calc(var(--fade, 120px) * 0.3),
+    rgba(0, 0, 0, 0.68) calc(var(--fade, 120px) * 0.6),
+    #000 var(--fade, 120px)
+  );
+}
+.footer-name.is-live {
+  min-height: 0;
+}
+.footer-name.is-live p {
+  opacity: 0;
+}
+.to-top {
+  justify-self: end;
+}
+.to-top svg {
+  transition: translate 0.25s var(--ease);
+}
+.to-top:hover svg {
+  translate: 0 -3px;
+}
