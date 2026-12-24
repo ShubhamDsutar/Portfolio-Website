@@ -55,6 +55,7 @@ export function renderAll(content) {
   const { profile, skills, projects, experiences, principles, articles, tools } = content;
 
   // Hero, about, contact
+  $('#hero-role').textContent = profile.role;
   $('#hero-intro').textContent = profile.intro;
   $('#about-text').innerHTML = profile.about.map((text) => `<p>${e(text)}</p>`).join('');
   $('#contact-availability').textContent = `${profile.availability.replace(/^Open/, 'I am open')} Send a few details and I will reply by email.`;

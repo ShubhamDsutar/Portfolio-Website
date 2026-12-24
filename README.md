@@ -48,6 +48,7 @@ public/              what the browser loads
   js/scenes/         the four 3D scenes: mobius, keycaps, record, desk
   vendor/            Three.js r188 (MIT), and the React Bits licence
   js/scenes/shape-waves.js  the animated name in the footer
+  js/specular.js     the lit edge on buttons
 server/              Express API, SQLite storage, assistant, email
 test/                API tests
 _original/           earlier versions of the site; delete it when you're happy
@@ -58,6 +59,6 @@ _original/           earlier versions of the site; delete it when you're happy
 - **Cursor wording:** add `data-cursor="Your words"` to any element.
 - **3D:** every scene is built in code, loads only when it's near the screen, and pauses when it's off it. A still image shows while it loads, or if the device can't run WebGL. Visitors who ask for reduced motion get still scenes they can turn by hand.
 
-The footer name is a port of [Shape Waves by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use it in this site freely, but not sell or redistribute the component itself, so keep the licence file and the notice at the top of the script. To change the name, edit the text in the footer of `public/index.html`.
+The footer name and the lit edge on buttons are ports of [Shape Waves and Specular Button by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use them in this site freely, but not sell or redistribute the components themselves, so keep the licence file and the notice at the top of each script. To change the name, edit the text in the footer of `public/index.html`.
 
 The font is Geist (SIL Open Font License), hosted locally.

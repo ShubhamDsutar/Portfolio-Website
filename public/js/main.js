@@ -6,6 +6,7 @@ import { initAssistant } from './assistant.js';
 import { initClocks } from './clocks.js';
 import { initCursor } from './cursor.js';
 import { initMotion } from './motion.js';
+import { initSpecular } from './specular.js';
 
 function initHeader() {
   const more = $('#more-toggle'), menu = $('#more-menu'), burger = $('#menu-toggle'), mobile = $('#mobile-menu');
@@ -86,6 +87,7 @@ initDialogs(content);
 initGuestbook(content);
 initContact(content);
 initAssistant();
+initSpecular();
 initScenes(content);
 initFooterName();
 // Sections grew after the browser first tried the hash, so line it up again.

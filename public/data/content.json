@@ -1,12 +1,13 @@
 {
   "profile": {
     "name": "Shubham Sutar",
-    "role": "Product-minded engineer",
+    "role": "Full stack AI engineer",
     "location": "Mumbai, India",
     "timeZone": "Asia/Kolkata",
     "intro": "I work across design, front end, back end, and applied AI, and stay with a product from the first prototype through release.",
     "about": [
-      "I am a product-minded engineer based in Mumbai. I make complex systems clear and dependable for the people who use them.",
+      "I design and build web products and AI tools, end to end.",
+      "I am a full stack AI engineer based in Mumbai. I make complex systems clear and dependable for the people who use them.",
       "My work covers the full stack, from product framing and interface design to backend architecture. I care about the details of interaction and about systems that stay reliable after launch.",
       "Outside work, I spend my time on hiking trails, collecting records, and making good coffee."
     ],
