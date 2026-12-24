@@ -1,5 +1,6 @@
 import { $, $$ } from './util.js';
 import { renderAll, initDrivers } from './sections/render.js';
+import { initProjects } from './sections/projects.js';
 import { initDialogs } from './sections/dialogs.js';
 import { initGuestbook, initContact } from './sections/forms.js';
 import { initAssistant } from './sections/assistant.js';
@@ -81,6 +82,7 @@ $('#year').textContent = new Date().getFullYear();
 
 const content = await fetch('data/content.json').then((response) => { if (!response.ok) throw new Error(`content.json: ${response.status}`); return response.json(); });
 renderAll(content);
+initProjects(content);
 initMotion();
 initClocks();
 initDialogs(content);

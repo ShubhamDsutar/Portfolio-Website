@@ -52,8 +52,8 @@ public/                what the browser loads
     responsive.css     phones and tablets, reduced motion; loaded last
   js/
     main.js            starts everything
-    sections/          fills in and runs parts of the page: render, dialogs, forms, assistant, clocks
-    effects/           cursor, headline motion, button edge light, footer name
+    sections/          fills in and runs parts of the page: render, projects, dialogs, forms, assistant, clocks
+    effects/           cursor, headline motion, button edge light, footer name, project wheel
     scenes/            the four 3D scenes, and the stage they share
   assets/ fonts/       images, brand icons, typeface
   vendor/              Three.js r188 (MIT), and the React Bits licence
@@ -65,9 +65,10 @@ _archive/              older versions and screenshots. The site doesn't use it; 
 
 - **Colours:** graphite and one blue accent, set once at the top of `public/css/base.css`. The 3D scenes read the same values, so changing `--accent` or the `--render-` greys there recolours them too. The stills in `public/assets/posters` are pictures and keep the old colours.
 - **Motion:** `public/js/effects/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
+- **Project wheel:** names, cards and filters all come from `content.json`, so adding a project there is enough. With five or more in a category the wheel goes round; with fewer it stops at the ends. `STIFFNESS` in `public/js/effects/option-wheel.js` sets how fast it turns.
 - **Cursor wording:** add `data-cursor="Your words"` to any element.
 - **3D:** every scene is built in code, loads only when it's near the screen, and pauses when it's off it. A still image shows while it loads, or if the device can't run WebGL. Visitors who ask for reduced motion get still scenes they can turn by hand.
 
-The footer name and the lit edge on buttons are ports of [Shape Waves and Specular Button by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use them in this site freely, but not sell or redistribute the components themselves, so keep the licence file and the notice at the top of each script. To change the name, edit the text in the footer of `public/index.html`.
+The footer name, the lit edge on buttons and the wheel of project names are ports of [Shape Waves, Specular Button and Option Wheel by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use them in this site freely, but not sell or redistribute the components themselves, so keep the licence file and the notice at the top of each script. To change the name, edit the text in the footer of `public/index.html`.
 
 The font is Geist (SIL Open Font License), hosted locally.

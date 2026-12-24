@@ -140,7 +140,7 @@ export function mountStage(host, { fov = 32, exposure = 1, environment = 1, drag
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) { last = 0; requestRender(); } else { cancelAnimationFrame(raf); raf = 0; }
-  }, { rootMargin: '80px' }).observe(host);
+  }, { rootMargin: '-68px 0px 60px' }).observe(host);   // hidden behind the header counts as out of sight
   // The CSS illustration underneath stays until the first frame exists.
   renderer.compileAsync(scene, camera).catch(() => {}).finally(() => { host.classList.add('is-live'); requestRender(); });
   return ctx;

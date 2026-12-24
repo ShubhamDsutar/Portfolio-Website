@@ -1,9 +1,114 @@
-/* Project cards and their small moving previews. */
+/* The wheel of project names, the deck of cards that turns with it, and their small moving previews. */
 
-.project-grid {
+.showcase {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* Names. js/effects/option-wheel.js places each one along the curve. */
+.wheel-side {
+  position: relative;
+}
+.wheel {
+  --fade-out: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  position: relative;
+  height: 100%;
+  margin-left: -48px;
+  overflow: clip;
+  border-radius: 20px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  mask-image: var(--fade-out);
+}
+.wheel.is-dragging {
+  cursor: grabbing;
+}
+.wheel:focus-visible {
+  outline: none;
+}
+.wheel:focus-visible .wheel-name[aria-selected="true"] {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.2em;
+}
+.wheel-name {
+  position: absolute;
+  top: 50%;
+  left: 48px;
+  color: color-mix(in srgb, var(--ink) calc(var(--near, 0) * 100%), var(--quiet));
+  font-size: clamp(2.25rem, 4vw, 3.625rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transform-origin: left center;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+.wheel-steps {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wheel-steps button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+.wheel-steps button:hover {
+  background: var(--panel-3);
+}
+.wheel-steps button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wheel-steps svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wheel-steps .quiet {
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards. They share one grid cell, so the deck is as tall as the tallest, and turn from there. */
+.deck {
+  --peek: 84px;
+  display: grid;
+  margin-inline: -40px calc(var(--gutter) * -1);
+  padding: var(--peek) var(--gutter) var(--peek) 40px;
+  overflow: clip;
+  cursor: pointer;
+  touch-action: pan-y;
+  mask-image: linear-gradient(transparent, #000 calc(var(--peek) * 0.8), #000 calc(100% - var(--peek) * 0.8), transparent);
+}
+.deck > .project {
+  grid-area: 1 / 1;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+/* On a short laptop screen the picture gives way, so names, card and arrows still fit together. */
+@media (min-width: 861px) {
+  .deck .preview {
+    height: clamp(236px, 100svh - 560px, 310px);
+  }
 }
 .project {
   position: relative;
@@ -20,9 +125,6 @@
 .project:hover {
   border-color: var(--line-strong);
   background: #191a1d;
-}
-.project:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 .project-copy {
   display: grid;

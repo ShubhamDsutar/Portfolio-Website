@@ -83,7 +83,17 @@
     <section class="work section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="heading"><h2 class="lines" id="work-title"><span class="line"><span>Work</span></span></h2><div class="chips" id="project-filters" role="group" aria-label="Filter projects"></div></div>
-        <div class="project-grid" id="project-grid"></div>
+        <div class="showcase">
+          <div class="wheel-side">
+            <div class="wheel" id="project-wheel" role="listbox" tabindex="0" aria-label="Projects" data-cursor="Scroll or drag"></div>
+            <div class="wheel-steps" id="project-steps">
+              <button type="button" id="project-previous" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+              <button type="button" id="project-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <span class="quiet" id="project-count" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="deck" id="project-deck"></div>
+        </div>
         <p class="sr-only" id="project-status" aria-live="polite"></p>
       </div>
     </section>

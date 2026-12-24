@@ -61,6 +61,32 @@
   .facts {
     grid-template-columns: 1fr 1fr;
   }
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .wheel {
+    height: 190px;
+  }
+  .wheel-name {
+    font-size: 2.125rem;
+  }
+  .wheel-steps {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .wheel-steps .quiet {
+    margin: 0;
+  }
+  .deck {
+    --peek: 36px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
   .heading {
     flex-direction: column;
     align-items: flex-start;
@@ -85,7 +111,6 @@
   }
 }
 @media (max-width: 620px) {
-  .project-grid,
   .drivers,
   .field-pair {
     grid-template-columns: minmax(0, 1fr);

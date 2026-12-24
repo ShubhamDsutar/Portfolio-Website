@@ -39,7 +39,7 @@ const vignettes = {
 };
 
 /** A row of single-choice filter buttons. */
-function filters(host, names, onChange) {
+export function filters(host, names, onChange) {
   host.innerHTML = names.map((name, index) => `<button type="button" aria-pressed="${index === 0}">${e(name)}</button>`).join('');
   host.addEventListener('click', (event) => {
     const button = event.target.closest('button');
@@ -48,11 +48,11 @@ function filters(host, names, onChange) {
     onChange(button.textContent);
   });
 }
-const categories = (items) => [...new Set(items.map((item) => item.category))];
+export const categories = (items) => [...new Set(items.map((item) => item.category))];
 
 export function renderAll(content) {
   logos = content.logos;
-  const { profile, skills, projects, experiences, principles, articles, tools } = content;
+  const { profile, skills, experiences, principles, articles, tools } = content;
 
   // Hero, about, contact
   $('#hero-role').textContent = profile.role;
@@ -70,18 +70,6 @@ export function renderAll(content) {
   // Capabilities, each with the skills behind it
   $('#capability-grid').innerHTML = content.capabilities.map((item) => `<article class="panel capability"><div class="vignette" aria-hidden="true">${vignettes[item.visual] || ''}</div><h3>${e(item.title)}</h3><p>${e(item.body)}</p><ul class="skill-list" aria-label="${e(item.title)} skills">${skills.filter((skill) => skill.category === item.category).map((skill) => `<li>${logo(skill.name)}${e(skill.name)}</li>`).join('')}</ul></article>`).join('');
   watchPreviews($('#capability-grid'));
-
-  // Projects
-  let stopWatching = () => {};
-  const drawProjects = (filter) => {
-    const list = filter === 'All work' ? projects : projects.filter((project) => project.category === filter);
-    $('#project-grid').innerHTML = list.map((project) => `<article class="project">${preview(project)}<div class="project-copy"><h3><button type="button" data-project="${e(project.id)}">${e(project.title)}</button></h3><span class="project-type">${e(project.type)}${project.sample ? '<span class="sample">Sample</span>' : ''}</span><p>${e(project.description)}</p>${stackList(project)}${projectLinks(project)}</div></article>`).join('');
-    $('#project-status').textContent = `Showing ${list.length} projects`;
-    stopWatching(); stopWatching = watchPreviews($('#project-grid'));
-    document.dispatchEvent(new Event('contentchange'));
-  };
-  filters($('#project-filters'), ['All work', ...categories(projects)], drawProjects);
-  drawProjects('All work');
 
   // Experience and process
   $('#experience-list').innerHTML = experiences.map((item) => `<li><time>${e(/\d/.test(item.dates) ? item.dates.replace('NOW', 'present').replace(' — ', ' to ') : 'Ongoing')}</time><div><h3>${e(item.role)}</h3><span class="company">${e(item.company.replace(' · ', ', '))}</span></div><p>${e(item.summary)}</p></li>`).join('');
