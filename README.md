@@ -1,54 +1,63 @@
-# Shubham Sutar — immersive portfolio starter
+# Shubham Sutar, portfolio
 
-A responsive, black-background portfolio with original CSS and canvas effects. The visual direction takes inspiration from React Bits-style animated backgrounds, Hugging Face's model-card and community surfaces, and 21st.dev's component-gallery energy. It does not load those sites' code or external assets.
+A full-stack portfolio: a 3D front end, a contact inbox, a shared guestbook, and an assistant that answers questions about your work.
 
-Built with plain HTML, CSS, and JavaScript; no build step or third-party runtime dependencies.
+## Run it
 
-## Run locally
+You need [Node.js](https://nodejs.org) 22.13 or newer.
 
-From this folder:
-
-```bash
-python3 -m http.server 4173 --bind 0.0.0.0
+```powershell
+npm install
+npm start
 ```
 
-Then open `http://localhost:4173`.
+Open <http://localhost:4173>. `npm run dev` restarts the server when server files change, and `npm test` checks the API.
 
-## Customize before publishing
+## Before you publish
 
-Some profile, project, writing, and experience details remain editable demo copy. Update:
+Everything visitors read lives in **`public/data/content.json`**. The projects, roles, and notes in it are still the sample text you started with, and the assistant repeats whatever is there, so replace them with your own first.
 
-- `index.html`: name/title, bio, socials, location copy, and visible contact email.
-- `app.js`: case studies, experience, articles, skills, tools, guestbook pins, email destination, and project preview/source actions.
-- `immersive.css`: the fixed Hyper-first accent tokens near the top (`--accent`, `--accent-2`, `--accent-3`, and `--accent-4`) and visual treatments — ultraviolet and hot magenta lead, with Oceanic teal and electric blue as supporting accents. The canvas stays black; accents remain a fixed design treatment, not a user-operated switcher.
-- The hero and About section use abstract CSS art rather than a placeholder face. Add your own portrait only if you want one.
+- Every project is marked `"sample": true`, which shows a "Sample" tag and stops the assistant presenting it as your work. When you replace one with a real project, set it to `false`.
+- `profile.email` and `profile.links` are empty. Fill them in and the contact links appear in the hero and contact sections. Empty ones stay hidden.
+- Add `previewUrl` or `sourceUrl` to a project and its links appear on the card.
+- The page title, description, and the short lines under the hero are in `public/index.html`.
 
-The project Preview / Source actions intentionally show a reminder until you supply real URLs. The visible email is a placeholder until you replace it with your preferred address.
+## Switch on the extras
 
-## Included interactions
+Copy `.env.example` to `.env`, fill in what you want, and restart. The server prints what is on.
 
-- Immersive hero with original canvas particles and a procedural 3D wave-loop sculpture that tilts with the pointer
-- Fixed Shape Waves-inspired perspective mesh with pointer ripples, plus an extruded 3D footer signature for Shubham Sutar; motion pauses in hidden tabs and becomes a still composition for reduced-motion preferences
-- Fine-pointer-only hover cursor: a spring-following ring and dot morph into contextual VIEW / READ / ORBIT labels; text fields, touch devices, keyboard navigation, and reduced-motion users retain native cursor behavior
-- Centered floating navigation island with a More dropdown, Book a Call link, and separate circular search dialog
-- Responsive mobile navigation, active-section state, scroll progress, and reveal-on-scroll
-- Filterable skills, selected work, and tool lists with local brand SVGs beside recognizable technologies and tools
-- Project-stack and daily-driver logos; the `brandLogoMap` in `app.js` maps names to files under `assets/brands/`
-- Search across projects, notes, skills, tools, experience, and page sections
-- Project case-study and article dialogs; searchable writing list
-- Live Mumbai clock with timezone comparison
-- Guestbook form saved locally in the current browser only
-- Contact form that opens the visitor's email application (no backend)
-- Copy-email action and accessible toast feedback
-- Responsive layouts and reduced-motion support
+| Setting | What it does |
+| --- | --- |
+| `ADMIN_PASSWORD` | Opens the inbox at `/admin`, where you read messages and approve notes. 12 characters or more. |
+| `ANTHROPIC_API_KEY` | The assistant answers with Claude. Without it, a keyword index of the site answers instead. |
+| `AI_DAILY_LIMIT` | Caps AI answers per day so the bill can't run away. |
+| `SMTP_HOST`, `MAIL_TO` and friends | Emails you each contact message as well as storing it. |
+| `SITE_URL`, `TRUST_PROXY` | Correct link previews and rate limits once you deploy. |
 
-## Visual references
+## Deploy
 
-The custom effects were informed by these public references, without copying their source code or loading a third-party runtime:
+Use a host that runs a Node server and keeps files on disk (Render or Railway with a volume, Fly.io, or a VPS). The database is `storage/portfolio.db`; set `STORAGE_DIR` to the persistent disk and back it up. A static host will show the site, but the forms and assistant need the server.
 
-- [React Bits Shape Waves](https://reactbits.dev/backgrounds/shape-waves) — wave-field and pointer-splash direction
-- [React Bits Custom Cursor](https://pro.reactbits.dev/docs/components/custom-cursor) — morphing ring-and-dot interaction cue
-- [Spline Viewer documentation](https://docs.spline.design/exporting-your-scene/web/exporting-as-spline-viewer) — published-scene and performance guidance
-- [Hugging Face 3D asset dataset](https://huggingface.co/datasets/ccore/ThreeJS-3D-GLB-Assets) — reviewed as a possible GLB source; the portfolio keeps its abstract mesh local rather than embedding an unrelated asset
+## Where things are
 
-A specific Spline scene can be swapped in when an approved, published `.splinecode` URL is available. A shared guestbook or server-side contact form needs a backend service.
+```
+public/              what the browser loads
+  data/content.json  all your content
+  css/site.css       one stylesheet; colours and fonts are at the top
+  js/cursor.js       the circular text cursor
+  js/scenes/         the four 3D scenes: mobius, keycaps, record, desk
+  vendor/            Three.js r188 (MIT), and the React Bits licence
+  js/scenes/shape-waves.js  the animated name in the footer
+server/              Express API, SQLite storage, assistant, email
+test/                API tests
+_original/           earlier versions of the site; delete it when you're happy
+```
+
+- **Colours:** graphite and one blue accent, set once at the top of `public/css/site.css`. The 3D scenes read the same values, so changing `--accent` or the `--render-` greys there recolours them too. The stills in `public/assets/posters` are pictures and keep the old colours.
+- **Motion:** `public/js/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
+- **Cursor wording:** add `data-cursor="Your words"` to any element.
+- **3D:** every scene is built in code, loads only when it's near the screen, and pauses when it's off it. A still image shows while it loads, or if the device can't run WebGL. Visitors who ask for reduced motion get still scenes they can turn by hand.
+
+The footer name is a port of [Shape Waves by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use it in this site freely, but not sell or redistribute the component itself, so keep the licence file and the notice at the top of the script. To change the name, edit the text in the footer of `public/index.html`.
+
+The font is Geist (SIL Open Font License), hosted locally.
