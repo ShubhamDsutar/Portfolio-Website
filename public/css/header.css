@@ -79,19 +79,28 @@
   position: relative;
 }
 .more-menu {
-  position: absolute;
-  top: calc(100% + 8px);
   right: 0;
-  width: 180px;
-  padding: 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  background: var(--panel-2);
-  box-shadow: 0 24px 50px -18px #000;
-  animation: appear 0.2s var(--ease);
+  width: 244px;
+  transform-origin: top right;
 }
-.more-menu a {
-  display: flex;
+.nav .more-menu a {
+  display: grid;
+  gap: 0;
+  padding: 9px 14px;
+  background: none;
+  line-height: 1.4;
+}
+.more-menu strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.more-menu span {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.more-menu .is-active strong {
+  color: var(--accent);
 }
 .search-button {
   display: inline-flex;

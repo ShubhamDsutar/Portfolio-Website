@@ -20,6 +20,7 @@ export function initClocks() {
     $('#home-clock').textContent = clock(HOME, now);
     $('#home-date').textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: HOME }).format(now);
     $('#away-clock').textContent = clock(away, now);
+    for (const option of select.options) option.dataset.hint = clock(option.value, now);
     $$('[data-home-clock]').forEach((node) => { node.textContent = clock(HOME, now); });
     // Each block is an hour of the Mumbai day.
     const current = hourIn(HOME, now); let shared = 0;

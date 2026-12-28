@@ -53,8 +53,7 @@ form label span {
   font-weight: 400;
 }
 form input,
-form textarea,
-form select {
+form textarea {
   width: 100%;
   padding: 11px 14px;
   border: 1px solid var(--line-strong);
@@ -62,15 +61,14 @@ form select {
   background: #111214;
   color: var(--ink);
 }
-form input,
-form select {
+form input {
   min-height: 48px;
 }
 form textarea {
   min-height: 92px;
   resize: vertical;
 }
-form :is(input, textarea, select):focus {
+form :is(input, textarea):focus {
   border-color: var(--accent);
   outline: 3px solid rgba(107, 155, 255, 0.2);
   outline-offset: 0;

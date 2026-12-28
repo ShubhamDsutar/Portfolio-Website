@@ -47,7 +47,7 @@ export function initContact(content) {
   const form = $('#contact-form'), kind = $('#contact-kind'), callField = $('#call-field');
   const sync = () => { callField.hidden = kind.value !== 'call'; };
   kind.addEventListener('change', sync); sync();
-  document.addEventListener('click', (event) => { if (event.target.closest('[data-book-call]')) { kind.value = 'call'; sync(); } });
+  document.addEventListener('click', (event) => { if (event.target.closest('[data-book-call]')) { kind.value = 'call'; kind.dispatchEvent(new Event('change')); } });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

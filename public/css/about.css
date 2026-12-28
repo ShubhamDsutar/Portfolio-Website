@@ -91,12 +91,24 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
 }
-.clock-row select {
-  padding: 0;
-  border: 0;
-  background: var(--panel);
-  color: var(--ink);
+.clock-row .select {
+  width: max-content;
+  margin: -5px 0 -5px -10px;
+}
+.clock-row .select-button {
+  min-height: 34px;
+  padding: 0 6px 0 10px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: none;
   font-size: 0.9375rem;
+}
+.clock-row .select-button:hover,
+.clock-row .select-button[aria-expanded="true"] {
+  background: var(--panel-3);
+}
+.clock-row .select-menu {
+  width: 232px;
 }
 .overlap-track {
   display: grid;

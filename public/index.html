@@ -39,11 +39,11 @@
         <a href="#writing" data-nav="writing">Writing</a>
         <div class="nav-more">
           <button type="button" id="more-toggle" aria-expanded="false" aria-controls="more-menu">More <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></button>
-          <div class="more-menu" id="more-menu" hidden>
-            <a href="#experience" data-nav="experience">Experience</a>
-            <a href="#process" data-nav="process">How I work</a>
-            <a href="#uses" data-nav="uses">Setup</a>
-            <a href="#guestbook" data-nav="guestbook">Guestbook</a>
+          <div class="menu more-menu" id="more-menu">
+            <a class="menu-row" href="#experience" data-nav="experience"><strong>Experience</strong><span>Roles and teams so far</span></a>
+            <a class="menu-row" href="#process" data-nav="process"><strong>How I work</strong><span>Steps, and shared hours</span></a>
+            <a class="menu-row" href="#uses" data-nav="uses"><strong>Setup</strong><span>My desk and tools</span></a>
+            <a class="menu-row" href="#guestbook" data-nav="guestbook"><strong>Guestbook</strong><span>Read or leave a note</span></a>
           </div>
         </div>
       </nav>
@@ -240,11 +240,17 @@
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
   <div class="cursor" id="cursor" popover="manual" aria-hidden="true">
-    <svg class="cursor-ring" viewBox="0 0 100 100"><defs><path id="cursor-path" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1 -78 0"/></defs><circle cx="50" cy="50" r="42" /><text textLength="243" lengthAdjust="spacing"><textPath href="#cursor-path"></textPath></text></svg>
-    <svg class="cursor-core" viewBox="0 0 40 24"><use href="#loop"/></svg>
+    <div class="cursor-ring"><svg viewBox="0 0 100 100"><defs><path id="cursor-path" d="M50 50m-33.500 0a33.500 33.500 0 1 1 67 0a33.500 33.500 0 1 1 -67 0"/></defs><circle class="band" cx="50" cy="50" r="37.500"/><circle class="rim" cx="50" cy="50" r="49.300"/><circle class="rim" cx="50" cy="50" r="25.700"/><circle class="shine" cx="50" cy="50" r="49.300" pathLength="100"/><text textLength="210" lengthAdjust="spacing"><textPath href="#cursor-path"></textPath></text></svg></div>
+    <i class="cursor-outline"></i>
+    <div class="cursor-core">
+      <svg class="cursor-mark" viewBox="0 0 40 24"><use href="#loop"/></svg>
+      <svg class="cursor-arrow" viewBox="0 0 30 30"><path class="edge" d="M2 2 11 27 15.200 15.200 27 11Z"/><path fill="url(#arrow-light)" d="M2 2 27 11 15.200 15.200Z"/><path fill="url(#arrow-shade)" d="M2 2 15.200 15.200 11 27Z"/><path class="fold" d="M2.600 2.600 15.200 15.200"/></svg>
+    </div>
   </div>
   <svg width="0" height="0" class="sr-only" aria-hidden="true"><defs>
     <linearGradient id="loop-paint" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#6b9bff"/></linearGradient>
+    <linearGradient id="arrow-light" x1="2" y1="2" x2="26" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c3d6ff"/></linearGradient>
+    <linearGradient id="arrow-shade" x1="2" y1="2" x2="13" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#a9c5ff"/><stop offset="1" stop-color="#3f6fe0"/></linearGradient>
     <g id="loop" fill="none" stroke="url(#loop-paint)" stroke-width="3" stroke-linecap="round"><path d="M22.5 9.2C25.4 5.6 28 4 31 4a8 8 0 0 1 0 16c-8.5 0-13.500-16-22-16a8 8 0 0 0 0 16c3 0 5.600-1.600 8.500-5.200"/></g>
   </defs></svg>
   <noscript><p class="wrap">This portfolio needs JavaScript to show projects and articles.</p></noscript>

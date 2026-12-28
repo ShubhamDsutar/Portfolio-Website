@@ -7,13 +7,17 @@ import { initAssistant } from './sections/assistant.js';
 import { initClocks } from './sections/clocks.js';
 import { initCursor } from './effects/cursor.js';
 import { initMotion } from './effects/motion.js';
+import { addGlide, initDropdowns } from './effects/dropdown.js';
 import { initSpecular } from './effects/specular.js';
 
 function initHeader() {
   const more = $('#more-toggle'), menu = $('#more-menu'), burger = $('#menu-toggle'), mobile = $('#mobile-menu');
-  const setMore = (open) => { menu.hidden = !open; more.setAttribute('aria-expanded', String(open)); };
+  const isMoreOpen = () => menu.classList.contains('is-open'), glideTo = addGlide(menu);
+  const setMore = (open) => { menu.classList.toggle('is-open', open); more.setAttribute('aria-expanded', String(open)); if (!open) glideTo(null); };
   const setMobile = (open) => { mobile.hidden = !open; burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
-  more.addEventListener('click', () => setMore(menu.hidden));
+  more.addEventListener('click', () => setMore(!isMoreOpen()));
+  for (const type of ['pointerover', 'focusin']) menu.addEventListener(type, (event) => { const row = event.target.closest('.menu-row'); if (row) glideTo(row); });
+  menu.addEventListener('pointerleave', () => glideTo(null));
   burger.addEventListener('click', () => setMobile(mobile.hidden));
   document.addEventListener('click', (event) => {
     if (!event.target.closest('.nav-more') || event.target.closest('.more-menu a')) setMore(false);
@@ -22,7 +26,7 @@ function initHeader() {
   $('.nav-more').addEventListener('focusout', (event) => { if (!event.currentTarget.contains(event.relatedTarget)) setMore(false); });
   addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (!menu.hidden) { setMore(false); more.focus(); }
+    if (isMoreOpen()) { setMore(false); more.focus(); }
     if (!mobile.hidden) { setMobile(false); burger.focus(); }
   });
 
@@ -89,6 +93,7 @@ initDialogs(content);
 initGuestbook(content);
 initContact(content);
 initAssistant();
+initDropdowns();
 initSpecular();
 initScenes(content);
 initFooterName();
