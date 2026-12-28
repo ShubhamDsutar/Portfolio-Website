@@ -1,66 +1,93 @@
-/* The first screen: title, name, intro, 3D ring, facts. */
+/* The first screen: a sea at night, with the name running the full width of the page across it. */
 
 .hero {
   position: relative;
   isolation: isolate;
-  padding-top: 68px;
   overflow: clip;
 }
-.hero::before {
-  content: "";
+.hero-sea {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(44% 56% at 77% 42%, rgba(150, 162, 188, 0.13), transparent 70%);
+  background: url("../assets/posters/sea.webp") center / cover;
+}
+.hero-sea.is-live {
+  background: none;
+}
+.hero-sea canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Light behind the horizon */
+.hero-sea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 36% at 50% 36%, rgba(34, 144, 255, 0.34), rgba(34, 144, 255, 0.1) 60%, transparent);
+}
+.hero-sea canvas {
+  position: relative;
+}
+/* Water darkens towards the reader, so the words on it stay easy to read */
+.hero-sea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 38%, rgba(4, 30, 74, 0.34) 54%, rgba(8, 20, 40, 0.52) 73%, rgba(15, 16, 18, 0.9) 87%, var(--bg));
 }
 .hero-grid {
+  position: relative;
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  column-gap: 32px;
-  min-height: min(820px, 100svh - 68px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  min-height: clamp(620px, 100svh, 1000px);
+  padding-top: 68px;
 }
-.hero-copy {
-  align-self: center;
-  padding-block: 40px;
+.hero-title {
+  align-self: end;
 }
-/* The name takes one word per line, as wide as its column */
-.hero h1 {
-  width: min-content;
-  margin-left: -0.045em;
-  font-size: clamp(4.25rem, 10.6vw, 9.5rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-}
-#hero-role {
-  margin: 0 0 20px;
-  color: var(--accent);
-  font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+.hero-role {
+  color: #eaf4ff;
+  font-size: clamp(1.1875rem, 1.9vw, 1.625rem);
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+}
+/* cqw is a hundredth of the column, so the name always spans it exactly */
+.hero h1 {
+  margin: 0.02em 0 0 -0.045em;
+  font-size: 14.9cqw;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-shadow: 0 0.04em 0.3em rgba(8, 20, 40, 0.45);
+}
+.hero-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding-block: 26px 34px;
 }
 #hero-intro {
-  max-width: 46ch;
-  margin: 30px 0 32px;
+  max-width: 54ch;
+  color: var(--ink);
   font-size: 1.125rem;
 }
-.hero-stage {
-  min-height: 460px;
-  margin: 10px calc(var(--gutter) * -1) 0 -48px;
+.hero-lead .actions {
+  flex: none;
 }
-.motion .hero-copy > * {
+.motion :is(.hero-title, .hero-lead) > * {
   animation: settle 0.9s var(--ease) both;
 }
-.motion .hero-copy > :nth-child(2) {
-  animation-delay: 0.12s;
+.motion .hero-title > h1 {
+  animation-delay: 0.1s;
 }
-.motion .hero-copy > :nth-child(3) {
-  animation-delay: 0.22s;
-}
-.motion .hero-copy > :nth-child(4) {
-  animation-delay: 0.3s;
+.motion .hero-lead > * {
+  animation-delay: 0.24s;
 }
 @keyframes settle {
   from {
@@ -69,15 +96,21 @@
   }
 }
 .facts {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px 28px;
-  padding-block: 22px 30px;
-  border-top: 1px solid var(--line);
+  gap: 14px;
+  padding-bottom: 34px;
+}
+.facts > div {
+  padding: 13px 18px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: linear-gradient(rgba(58, 72, 98, 0.5), rgba(18, 22, 31, 0.72));
+  box-shadow: var(--slab-thin);
+  backdrop-filter: blur(8px);
 }
 .facts dt {
-  color: var(--quiet);
+  color: var(--soft);
   font-size: 0.9375rem;
 }
 .facts dd {

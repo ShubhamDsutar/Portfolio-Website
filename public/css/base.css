@@ -29,6 +29,20 @@
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --radius: 18px;
   --radius-s: 9px;
+
+  /* Depth. Smooth dark glass under one soft lamp, up and to the left. A slab is a card, a key is
+     something to press, a well is something set into the page. */
+  --face: radial-gradient(120% 130% at 0 0, rgba(158, 184, 240, 0.13), rgba(158, 184, 240, 0.03) 48%, transparent 75%), #191b20;
+  --rim: rgba(255, 255, 255, 0.17) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.06) rgba(255, 255, 255, 0.11);
+  --slab: 0 1px 0 rgba(0, 0, 0, 0.6), 0 14px 22px -12px rgba(0, 0, 0, 0.6), 0 36px 48px -24px rgba(0, 0, 0, 0.85);
+  --slab-thin: 0 1px 0 rgba(0, 0, 0, 0.6), 0 12px 22px -12px rgba(0, 0, 0, 0.7);
+  --key-face: linear-gradient(#343842, #262931);
+  --key-blue: linear-gradient(#4470cb, #3156a8);
+  --key: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+  --key-down: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  --well: inset 0 0 0 1px rgba(255, 255, 255, 0.055), inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  --well-face: #101115;
+  --hatch: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 6px);
 }
 
 /* Base */
@@ -112,6 +126,10 @@ button {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* Changing space moves focus to its heading for screen readers. That isn't something to press, so no box. */
+:is(h1, h2, h3):focus-visible {
+  outline: none;
+}
 ::selection {
   background: var(--accent);
   color: #0b0c0e;
@@ -120,11 +138,16 @@ button {
   display: none !important;
 }
 .wrap {
-  width: min(1200px, 100% - var(--gutter) * 2);
+  width: min(max(1200px, 74vw), 1440px, 100% - var(--gutter) * 2);
   margin-inline: auto;
 }
 .section {
   padding-block: clamp(44px, 5vw, 70px);
+}
+/* Each space opens below the header, and is at least a screen tall so the footer stays put */
+[data-space]:not([data-space="home"]):is(.section):not(.process) {
+  min-height: calc(100svh - 180px);
+  padding-top: calc(68px + clamp(36px, 5vw, 72px));
 }
 .quiet {
   color: var(--quiet);

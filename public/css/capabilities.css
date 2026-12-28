@@ -3,7 +3,7 @@
 .capability-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
+  gap: 32px 22px;
 }
 .capability {
   grid-column: span 5;
@@ -42,16 +42,19 @@
   height: 238px;
   margin: -16px -16px 0;
   border-radius: 12px;
-  background: #111214 radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.2px) 0 0 / 20px 20px;
+  background: var(--well-face) radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.2px) 0 0 / 20px 20px;
+  box-shadow: var(--well);
   color: var(--soft);
   font-size: 0.9375rem;
 }
 .vg-ui {
   width: min(82%, 300px);
   padding: 6px 16px 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid;
+  border-color: var(--rim);
   border-radius: 14px;
-  background: var(--panel-2);
+  background: var(--face);
+  box-shadow: var(--slab-thin);
 }
 .vg-row {
   display: flex;

@@ -14,15 +14,6 @@ export function niceDate(value) {
 }
 const readTime = (value) => value.toLowerCase();
 
-const previews = {
-  toast: '<div class="pv-toast"><div class="busy"><i></i>Saving your changes</div><div class="done"><i></i>Changes saved</div></div>',
-  typing: `<div class="window pv-typing"><header><strong>84 wpm</strong><span>98% accurate</span></header>${['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map((row) => `<div class="pv-row">${[...row].map((letter) => `<b style="--i:${'SHIPQUALTYDWROKENBGMCVJXFZ'.indexOf(letter)}">${letter}</b>`).join('')}</div>`).join('')}</div>`,
-  course: '<div class="window pv-course"><strong>Keep going.</strong><svg viewBox="0 0 180 56" aria-hidden="true"><path pathLength="1" d="M2 50C20 47 22 41 35 43S53 28 70 35 91 24 106 27 130 12 144 20 164 9 178 5"/></svg><div class="pv-steps"><i></i><i></i><i></i><i></i><i></i></div></div>',
-  ledger: `<div class="window pv-ledger"><span>All wallets</span><strong>$2,480.40</strong><div class="pv-bars">${[34, 62, 46, 82, 56, 96, 70].map((height, index) => `<i style="--h:${height}%;--i:${index}"></i>`).join('')}</div><div class="pv-line"><span>Coffee</span><span>−$18.40</span></div></div>`,
-  pitch: `<div class="window pv-pitch"><strong>An idea worth testing.</strong>${[['Problem', 9], ['Market', 7], ['Clarity', 8]].map(([name, score]) => `<div class="pv-score"><span>${name}</span><i style="--v:${score * 10}%"></i><span>${score}</span></div>`).join('')}</div>`,
-  convert: '<div class="pv-convert"><div class="pv-file">WEBM</div><div class="pv-track"></div><div class="pv-file">MP4</div></div>'
-};
-export const preview = (project) => `<div class="preview" data-visual="${e(project.visual)}" aria-hidden="true">${previews[project.visual] || ''}</div>`;
 export const stackList = (project) => `<ul class="stack" aria-label="Built with">${project.stack.map((name) => `<li>${logo(name)}${e(name)}</li>`).join('')}</ul>`;
 export function projectLinks(project) {
   const links = [['See it live', project.previewUrl], ['View source', project.sourceUrl]].map(([label, url]) => [label, safeUrl(url)]).filter(([, url]) => url);

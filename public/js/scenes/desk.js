@@ -3,18 +3,17 @@ import { mountStage, THREE, COLOR, canvasTexture, spring } from './stage.js';
 import { RoundedBoxGeometry } from '../../vendor/three.js';
 
 const CODE = [
-  [['// one surface, two laps', 'c']],
-  [['const ', 'k'], ['band', 'v'], [' = (', 'p'], ['theta', 'v'], [', ', 'p'], ['across', 'v'], [') => {', 'p']],
-  [['  const ', 'k'], ['w', 'v'], [' = across * ', 'p'], ['0.5', 'n'], [';', 'p']],
-  [['  const ', 'k'], ['r', 'v'], [' = ', 'p'], ['1', 'n'], [' + w * ', 'p'], ['cos', 'f'], ['(theta / ', 'p'], ['2', 'n'], [');', 'p']],
-  [['  return ', 'k'], ['[', 'p']],
-  [['    r * ', 'p'], ['cos', 'f'], ['(theta),', 'p']],
-  [['    r * ', 'p'], ['sin', 'f'], ['(theta),', 'p']],
-  [['    w * ', 'p'], ['sin', 'f'], ['(theta / ', 'p'], ['2', 'n'], ['),', 'p']],
-  [['  ];', 'p']],
+  [['// the sea on the landing screen', 'c']],
+  [['const ', 'k'], ['water', 'v'], [' = (', 'p'], ['x', 'v'], [', ', 'p'], ['y', 'v'], [', ', 'p'], ['time', 'v'], [') => {', 'p']],
+  [['  const ', 'k'], ['roll', 'v'], [' = ', 'p'], ['sin', 'f'], ['(x * ', 'p'], ['0.09', 'n'], [' + time);', 'p']],
+  [['  const ', 'k'], ['cross', 'v'], [' = ', 'p'], ['sin', 'f'], ['(y * ', 'p'], ['0.18', 'n'], [' - time);', 'p']],
+  [['  const ', 'k'], ['drift', 'v'], [' = ', 'p'], ['cos', 'f'], ['(x / ', 'p'], ['23', 'n'], [');', 'p']],
+  [['', 'p']],
+  [['  return ', 'k'], ['(roll + cross + drift)', 'p']],
+  [['    * ', 'p'], ['2.5', 'n'], [';', 'p']],
   [['};', 'p']],
   [['', 'p']],
-  [['ship', 'f'], ['(', 'p'], ['band', 'v'], [', { ', 'p'], ['care', 'v'], [': ', 'p'], ['true', 'k'], [' });', 'p']]
+  [['ship', 'f'], ['(', 'p'], ['water', 'v'], [', { ', 'p'], ['care', 'v'], [': ', 'p'], ['true', 'k'], [' });', 'p']]
 ];
 const INK = { c: '#6d727c', k: '#8fb3ff', v: '#f0f1f3', p: '#a6abb5', n: '#c5d6ff', f: '#a9b0bd' };
 const TOTAL = CODE.flat().reduce((sum, [text]) => sum + text.length, 0) + CODE.length;
@@ -129,8 +128,8 @@ export function mountDesk(host) {
         const g = main.draw; g.fillStyle = '#121316'; g.fillRect(0, 0, 1408, 800);
         g.fillStyle = '#1a1c20'; g.fillRect(0, 0, 1408, 64); g.fillRect(0, 64, 250, 736);
         ['#8fb3ff', '#a9b0bd', '#dfe2e8'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(36 + i * 30, 32, 8, 0, 7); g.fill(); });
-        g.textBaseline = 'middle'; g.font = `24px ${MONO}`; g.fillStyle = '#dfe2e8'; g.fillText('mobius.js', 284, 33);
-        ['public', '  index.html', '  mobius.js', '  desk.js', '  record.js', 'server', '  app.js', '  assistant.js'].forEach((name, i) => { g.fillStyle = i === 2 ? '#ffffff' : '#868b95'; if (i === 2) { g.fillStyle = '#2b2e35'; g.fillRect(0, 88 + i * 40, 250, 40); g.fillStyle = '#fff'; } g.font = `20px ${MONO}`; g.fillText(name, 22, 108 + i * 40); });
+        g.textBaseline = 'middle'; g.font = `24px ${MONO}`; g.fillStyle = '#dfe2e8'; g.fillText('waves.js', 284, 33);
+        ['public', '  index.html', '  waves.js', '  desk.js', '  record.js', 'server', '  app.js', '  assistant.js'].forEach((name, i) => { g.fillStyle = i === 2 ? '#ffffff' : '#868b95'; if (i === 2) { g.fillStyle = '#2b2e35'; g.fillRect(0, 88 + i * 40, 250, 40); g.fillStyle = '#fff'; } g.font = `20px ${MONO}`; g.fillText(name, 22, 108 + i * 40); });
         g.font = `29px ${MONO}`; const cw = g.measureText('m').width; let left = chars, cx = 342, cy = 112;
         CODE.forEach((line, row) => {
           const y = 112 + row * 55; g.fillStyle = '#4d515b'; g.fillText(String(row + 1).padStart(2), 276, y);

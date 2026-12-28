@@ -15,16 +15,17 @@
   padding: 0 18px 0 15px;
   border: 1px solid var(--line-strong);
   border-radius: 13px;
-  background: #232529;
+  background: var(--key-face);
   color: var(--ink);
   font-weight: 550;
-  box-shadow: 0 18px 36px -14px #000;
+  box-shadow: var(--key);
   transition:
-    background-color 0.2s,
+    filter 0.2s,
+    translate 0.12s,
     opacity 0.3s,
     visibility 0.3s;
 }
-.site-header:not(.is-scrolled) ~ .ask-toggle {
+html[data-at="home"] .site-header:not(.is-scrolled) ~ .ask-toggle {
   opacity: 0;
   visibility: hidden;
 }
@@ -33,7 +34,7 @@
   visibility: hidden;
 }
 .ask-toggle:hover {
-  background: var(--panel-3);
+  filter: brightness(1.16);
 }
 .ask-toggle svg {
   width: 20px;
@@ -58,10 +59,11 @@
   grid-template-rows: auto minmax(0, 1fr) auto auto;
   width: min(400px, 100vw - 28px);
   height: min(580px, 100svh - 100px);
-  border: 1px solid var(--line-strong);
+  border: 1px solid;
+  border-color: var(--rim);
   border-radius: var(--radius);
-  background: #18191c;
-  box-shadow: 0 40px 90px -20px #000;
+  background: var(--face);
+  box-shadow: var(--slab);
   overflow: hidden;
   animation: open 0.25s var(--ease);
 }
@@ -86,15 +88,16 @@
 .reader-close {
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 9px;
-  background: var(--panel-3);
+  background: var(--key-face);
+  box-shadow: var(--key);
   color: var(--ink);
   font-size: 0.9375rem;
 }
 .ask-panel header button:hover,
 .reader-close:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  filter: brightness(1.16);
 }
 .ask-log {
   display: flex;
@@ -129,19 +132,17 @@
 }
 .ask-ideas button {
   padding: 9px 13px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 10px;
-  background: none;
+  background: var(--key-face);
+  box-shadow: var(--key);
   color: var(--ink);
   font-size: 0.9375rem;
   text-align: left;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s;
+  transition: filter 0.2s;
 }
 .ask-ideas button:hover {
-  border-color: var(--line-strong);
-  background: var(--panel-2);
+  filter: brightness(1.2);
 }
 #ask-form {
   display: flex;
@@ -154,8 +155,10 @@
 }
 
 dialog {
-  border: 1px solid var(--line-strong);
-  background: #16171a;
+  border: 1px solid;
+  border-color: var(--rim);
+  background: linear-gradient(176deg, #22242a, #16171a 340px);
+  box-shadow: var(--slab);
   color: var(--soft);
 }
 dialog::backdrop {
@@ -215,9 +218,9 @@ dialog::backdrop {
   max-width: none;
   margin-top: 16px;
   padding: 11px 15px;
-  border: 1px solid var(--line-strong);
   border-radius: 11px;
-  background: var(--panel-2);
+  background: var(--well-face);
+  box-shadow: var(--well);
 }
 #reader-body .preview {
   height: clamp(220px, 34vw, 310px);
@@ -315,10 +318,14 @@ dialog::backdrop {
 .toast {
   padding: 12px 20px;
   border-radius: 12px;
-  background: var(--ink);
+  background: linear-gradient(#fff, #d5d8de);
   color: #111214;
   font-weight: 550;
-  box-shadow: 0 20px 40px -16px #000;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #9a9ea7,
+    0 4px 0 #4a4d54,
+    0 20px 40px -16px #000;
   animation: open 0.25s var(--ease);
   transition: opacity 0.3s;
 }
@@ -326,10 +333,9 @@ dialog::backdrop {
   opacity: 0;
 }
 
-/* Cursor. js/effects/cursor.js sets data-mode: rest and label show the ring of text, outline and point
-   swap it for the arrow over controls, text hands over to the browser's I-beam. */
+/* Pointer ring. js/effects/cursor.js sets data-mode: none (the normal pointer), control or card. */
 .cursor {
-  display: none;
+  display: block;
   position: fixed;
   inset: 0 auto auto 0;
   width: 0;
@@ -341,31 +347,24 @@ dialog::backdrop {
   overflow: visible;
   pointer-events: none;
 }
-.has-cursor .cursor {
-  display: block;
-}
 .cursor-ring,
-.cursor-core,
-.cursor-outline,
-.cursor-wave {
+.cursor-core {
   position: absolute;
   top: 0;
   left: 0;
+  will-change: translate;
 }
-/* Frosted glass behind, a wide band on top of it, and the text set inside the band */
 .cursor-ring {
-  --size: 78px;
+  --size: 84px;
   width: var(--size);
   height: var(--size);
   margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
   border-radius: 50%;
-  background: rgba(15, 16, 18, 0.72);
-  backdrop-filter: blur(6px);
+  background: #0f1012;
   box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.75);
-  will-change: translate, rotate;
   transition:
-    opacity 0.25s,
-    scale 0.4s var(--ease);
+    opacity 0.18s,
+    scale 0.35s var(--ease);
 }
 .cursor-ring svg {
   display: block;
@@ -377,14 +376,12 @@ dialog::backdrop {
   fill: none;
 }
 .cursor-ring .band {
-  stroke: #24262b;
+  stroke: #2a4380;
   stroke-width: 23.6;
-  transition: stroke 0.25s;
 }
 .cursor-ring .rim {
-  stroke: #565a63;
+  stroke: #7ba6ff;
   stroke-width: 1.3;
-  transition: stroke 0.25s;
 }
 .cursor-ring .shine {
   stroke: #fff;
@@ -396,16 +393,11 @@ dialog::backdrop {
   fill: #fff;
   font: 600 11.2px var(--font);
 }
-.cursor-core {
-  width: 0;
-  height: 0;
-  will-change: translate;
-}
 .cursor-core > * {
   position: absolute;
   transition:
     scale 0.3s var(--ease),
-    opacity 0.2s;
+    opacity 0.18s;
 }
 .cursor-mark {
   top: -7px;
@@ -414,93 +406,24 @@ dialog::backdrop {
   height: 14px;
   filter: drop-shadow(0 0 1px #0f1012) drop-shadow(0 0 1px #0f1012);
 }
-/* A folded arrow: one side catches the light, the other is in shade. Its tip is the exact spot. */
-.cursor-arrow {
-  top: -2px;
-  left: -2px;
-  width: 30px;
-  height: 30px;
-  overflow: visible;
-  transform-origin: 2px 2px;
-  filter: drop-shadow(2px 5px 5px rgba(0, 0, 0, 0.55));
-  scale: 0;
-  opacity: 0;
+/* Small controls get a smaller ring */
+.cursor[data-mode="control"] .cursor-ring {
+  scale: 0.86;
 }
-.cursor-arrow .edge {
-  fill: #0f1012;
-  stroke: #0f1012;
-  stroke-width: 3.4;
-  stroke-linejoin: round;
-}
-.cursor-arrow .fold {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.8;
-}
-.cursor-outline {
-  border: 1.5px solid var(--accent);
-  opacity: 0;
-  transition: opacity 0.18s;
-}
-.cursor-wave {
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  animation: wave 0.5s var(--ease) both;
-}
-@keyframes wave {
-  from {
-    scale: 0.2;
-    opacity: 0.9;
-  }
-  to {
-    scale: 1;
-    opacity: 0;
-  }
-}
-.cursor[data-mode="label"] .cursor-ring .band {
-  stroke: #2a4380;
-}
-.cursor[data-mode="label"] .cursor-ring .rim {
-  stroke: #7ba6ff;
-}
-.cursor:is([data-mode="outline"], [data-mode="point"], [data-mode="text"]) .cursor-ring {
-  scale: 0.25;
-  opacity: 0;
-}
-.cursor:is([data-mode="outline"], [data-mode="point"]) .cursor-mark,
-.cursor[data-mode="text"] .cursor-core > * {
+.cursor[data-mode="none"] .cursor-mark {
   scale: 0.2;
   opacity: 0;
 }
-.cursor:is([data-mode="outline"], [data-mode="point"]) .cursor-arrow {
-  scale: 1;
-  opacity: 1;
+.cursor[data-mode="none"] .cursor-ring {
+  scale: 0.3;
+  opacity: 0;
 }
-.cursor[data-mode="outline"] .cursor-outline {
-  opacity: 0.85;
+.cursor.is-down:not([data-mode="none"]) .cursor-ring {
+  scale: 0.78;
 }
-.cursor.is-down:is([data-mode="rest"], [data-mode="label"]) .cursor-ring {
-  scale: 0.9;
-}
-.cursor.is-down:is([data-mode="outline"], [data-mode="point"]) .cursor-arrow {
-  scale: 0.84;
-}
-/* Left alone, it draws in a little so it covers less of what is being read */
-.cursor.is-idle[data-mode="rest"] .cursor-ring {
-  scale: 0.74;
-}
-.cursor.is-gone > * {
-  opacity: 0 !important;
-}
-.has-cursor,
-.has-cursor *,
-.has-cursor *::before,
-.has-cursor *::after {
+.has-ring,
+.has-ring *,
+.has-ring *::before,
+.has-ring *::after {
   cursor: none !important;
-}
-.has-cursor :is(input:not([type="submit"], [type="checkbox"]), textarea) {
-  cursor: text !important;
 }

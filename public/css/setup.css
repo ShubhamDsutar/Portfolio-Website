@@ -3,11 +3,11 @@
 .setup-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  gap: 20px;
+  gap: 32px 22px;
 }
 .desk-panel {
   overflow: hidden;
-  background: radial-gradient(70% 90% at 50% 10%, #26282d, var(--panel) 78%);
+  background: var(--face);
 }
 .desk-stage {
   height: 100%;
@@ -40,39 +40,43 @@
 .driver-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 10px 7px;
 }
 .driver-list button {
   min-height: 34px;
   padding: 0 11px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 8px;
-  background: none;
-  color: var(--quiet);
+  background: var(--key-face);
+  box-shadow: var(--key);
+  color: var(--soft);
   font-size: 0.9375rem;
   transition:
-    border-color 0.2s,
-    color 0.2s;
+    color 0.2s,
+    translate 0.12s,
+    box-shadow 0.12s;
 }
-.driver-list button:hover,
-.driver-list button[aria-pressed="true"] {
-  border-color: var(--accent);
+.driver-list button:hover {
   color: var(--ink);
+}
+.driver-list button[aria-pressed="true"] {
+  translate: 0 2px;
+  box-shadow: var(--key-down);
+  color: var(--accent);
 }
 .tools-panel {
   grid-column: 1 / -1;
-  padding: 14px;
+  padding: 18px 18px 22px;
 }
 .tools-panel .chips {
   width: fit-content;
   max-width: 100%;
-  margin-bottom: 12px;
-  background: var(--bg);
+  margin-bottom: 16px;
 }
 .tool-list {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: 16px 12px;
 }
 .tool-list a {
   display: flex;
@@ -80,15 +84,19 @@
   gap: 10px;
   min-height: 52px;
   padding: 0 13px;
-  border: 1px solid var(--line);
+  border: 1px solid;
+  border-color: var(--rim);
   border-radius: 11px;
+  background: linear-gradient(#24272e, #1e2026);
+  box-shadow: var(--key);
   color: var(--ink);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   transition:
-    background-color 0.2s,
-    border-color 0.2s;
+    filter 0.2s,
+    translate 0.12s,
+    box-shadow 0.12s;
 }
 .tool-list a > span:last-child {
   min-width: 0;
@@ -96,8 +104,11 @@
   line-height: 1.25;
 }
 .tool-list a:hover {
-  border-color: var(--line-strong);
-  background: var(--panel-2);
+  filter: brightness(1.2);
+}
+.tool-list a:active {
+  translate: 0 2px;
+  box-shadow: var(--key-down);
 }
 .tool-list .logo {
   width: 24px;

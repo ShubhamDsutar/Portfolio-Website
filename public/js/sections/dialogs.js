@@ -1,14 +1,15 @@
 // Case studies, notes, and site search, all built on the native <dialog>.
 import { $, $$, escapeHTML as e } from '../util.js';
-import { preview, stackList, projectLinks, niceDate } from './render.js';
+import { preview } from './art.js';
+import { stackList, projectLinks, niceDate } from './render.js';
 import { growFrom, watchPreviews } from '../effects/motion.js';
+import { goTo, spaceAddress, spaceTitle } from '../spaces.js';
 
 function openDialog(dialog) {
   if (!dialog.open) dialog.showModal();
   document.documentElement.style.overflow = 'hidden';
   document.dispatchEvent(new Event('dialogopen'));
 }
-const titleCase = document.title;
 
 export function initDialogs(content) {
   const reader = $('#reader'), body = $('#reader-body');
@@ -40,8 +41,8 @@ export function initDialogs(content) {
   reader.addEventListener('cancel', (event) => { event.preventDefault(); closeReader(); });
   reader.addEventListener('close', () => {
     stopWatching();
-    document.documentElement.style.overflow = ''; document.title = titleCase;
-    history.replaceState(null, '', location.pathname + location.search);
+    document.documentElement.style.overflow = ''; document.title = spaceTitle();
+    history.replaceState(null, '', spaceAddress());
   });
 
   const open = (kind, id, origin) => {
@@ -52,7 +53,7 @@ export function initDialogs(content) {
   };
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-project], [data-article]');
-    if (trigger) open(trigger.dataset.project ? 'case' : 'note', trigger.dataset.project || trigger.dataset.article, trigger.closest('.project') || trigger);
+    if (trigger) open(trigger.dataset.project ? 'case' : 'note', trigger.dataset.project || trigger.dataset.article, trigger.closest('.project, .feature') || trigger);
     if (event.target.closest('[data-close]')) closeReader();
     if (event.target instanceof HTMLDialogElement) {      // a click on the backdrop
       const box = event.target.getBoundingClientRect();
@@ -99,7 +100,7 @@ function initSearch(content, open) {
   function go(entry) {
     if (!entry) return;
     dialog.close();
-    if (entry.kind === 'section') document.getElementById(entry.id)?.scrollIntoView(); else open(entry.kind, entry.id);
+    if (entry.kind === 'section') goTo(entry.id); else open(entry.kind, entry.id);
   }
   function show() { input.value = ''; draw(); openDialog(dialog); input.focus(); }
 

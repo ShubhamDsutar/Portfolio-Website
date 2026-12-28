@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shubham Sutar, full stack AI engineer</title>
-  <meta name="description" content="Shubham Sutar is a full stack AI engineer in Mumbai who designs and builds dependable digital products, interfaces, and AI tools.">
+  <title>Shubham Sutar, AI Full-Stack Engineer</title>
+  <meta name="description" content="Shubham Sutar is an AI full-stack engineer in Mumbai who designs and builds dependable digital products, interfaces, and AI tools.">
   <meta name="theme-color" content="#0f1012">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Shubham Sutar, full stack AI engineer">
+  <meta property="og:title" content="Shubham Sutar, AI Full-Stack Engineer">
   <meta property="og:description" content="Digital products that bring together considered design, practical AI, and dependable engineering.">
-  <meta property="og:image" content="/assets/og.jpg?v=5">
+  <meta property="og:image" content="/assets/og.jpg?v=7">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +17,10 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/art.css">
   <link rel="stylesheet" href="css/capabilities.css">
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/setup.css">
@@ -31,8 +34,9 @@
 
   <header class="site-header" id="site-header">
     <div class="header-inner wrap">
-      <a class="wordmark" href="#home"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#loop"/></svg>Shubham Sutar</a>
+      <a class="wordmark" href="#home" data-cursor="Home"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#loop"/></svg>Shubham Sutar</a>
       <nav class="nav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
         <a href="#work" data-nav="work">Work</a>
         <a href="#toolbox" data-nav="toolbox">Capabilities</a>
         <a href="#about" data-nav="about">About</a>
@@ -47,29 +51,29 @@
           </div>
         </div>
       </nav>
-      <button class="search-button" id="search-toggle" type="button" aria-label="Search this portfolio" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="search-button" id="search-toggle" type="button" data-cursor="Search" aria-label="Search this portfolio" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
       <a class="button primary small nav-book" href="#contact" data-nav="contact" data-book-call>Book a call</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
-    <a href="#work">Work</a><a href="#toolbox">Capabilities</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#process">How I work</a><a href="#writing">Writing</a><a href="#uses">Setup</a><a href="#guestbook">Guestbook</a><a href="#contact" data-book-call>Book a call</a>
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#toolbox">Capabilities</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#process">How I work</a><a href="#writing">Writing</a><a href="#uses">Setup</a><a href="#guestbook">Guestbook</a><a href="#contact" data-book-call>Book a call</a>
   </nav>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" data-space="home" aria-labelledby="hero-title">
+      <div class="hero-sea" id="hero-sea" aria-hidden="true"></div>
       <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="hero-role" id="hero-role">Full stack AI engineer</p>
+        <div class="hero-title">
+          <p class="hero-role" id="hero-role">AI Full-Stack Engineer</p>
           <h1 id="hero-title">Shubham Sutar</h1>
+        </div>
+        <div class="hero-lead">
           <p id="hero-intro">I work across design, front end, back end, and applied AI, and stay with a product from the first prototype through release.</p>
           <div class="actions">
-            <a class="button primary" href="#work">View work</a>
+            <a class="button primary" href="#selected">View work</a>
             <a class="button" href="#contact">Get in touch</a>
           </div>
-        </div>
-        <div class="hero-stage stage" id="stage-mobius" role="img" aria-label="A slowly turning Möbius strip laid with graphite and silver tiles, with a pulse of blue light running round it" data-cursor="Drag to turn">
-          <img class="stage-poster" src="assets/posters/mobius.webp?v=4" alt="" width="900" height="760">
         </div>
         <dl class="facts">
           <div><dt>Focus</dt><dd>Web products and AI tools</dd></div>
@@ -80,32 +84,78 @@
       </div>
     </section>
 
-    <section class="work section" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="heading"><h2 class="lines" id="work-title"><span class="line"><span>Work</span></span></h2><div class="chips" id="project-filters" role="group" aria-label="Filter projects"></div></div>
-        <div class="showcase">
-          <div class="wheel-side">
-            <div class="wheel" id="project-wheel" role="listbox" tabindex="0" aria-label="Projects" data-cursor="Scroll or drag"></div>
-            <div class="wheel-steps" id="project-steps">
-              <button type="button" id="project-previous" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
-              <button type="button" id="project-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-              <span class="quiet" id="project-count" aria-hidden="true"></span>
+    <section class="work" id="selected" data-space="home" aria-labelledby="selected-title">
+      <div class="work-track" id="work-track">
+        <div class="work-pin" id="work-pin">
+          <div class="work-inner wrap">
+            <div class="heading"><h2 class="lines" id="selected-title"><span class="line"><span>Selected work</span></span></h2><div class="chips" id="project-filters" role="group" aria-label="Filter projects"></div></div>
+            <div class="rule" aria-hidden="true"></div>
+            <div class="showcase">
+              <div class="work-names" id="work-names" role="listbox" tabindex="0" aria-label="Projects"></div>
+              <div class="work-lines" id="work-lines" aria-hidden="true"></div>
+              <div class="deck" id="project-deck"></div>
             </div>
           </div>
-          <div class="deck" id="project-deck"></div>
         </div>
-        <p class="sr-only" id="project-status" aria-live="polite"></p>
+      </div>
+      <p class="work-all"><a class="button" href="#work">See all projects together</a></p>
+      <p class="sr-only" id="project-status" aria-live="polite"></p>
+    </section>
+
+    <section class="section" id="behind" data-space="home" aria-labelledby="behind-title">
+      <div class="wrap">
+        <div class="home-heading"><h2 class="lines" id="behind-title"><span class="line"><span>Behind the work</span></span></h2></div>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="tiles">
+          <article class="panel tile tile-wide tile-about">
+            <h3>I design and build web products and AI tools, end to end.</h3>
+            <div class="stage" id="stage-home" aria-hidden="true" data-cursor="Drag to turn"><img class="stage-poster" src="assets/posters/record.webp?v=4" alt="" width="760" height="700" loading="lazy"></div>
+            <a class="more" href="#about">About me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="panel tile tile-slim tile-skills">
+            <h3>What I do</h3>
+            <ul id="home-skills"></ul>
+            <a class="more" href="#toolbox">All capabilities<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="panel tile tile-slim tile-notes">
+            <h3>Recent writing</h3>
+            <ul id="home-notes"></ul>
+            <a class="more" href="#writing">All articles<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="panel tile tile-wide tile-setup">
+            <h3>The desk it all happens at</h3>
+            <a class="more" href="#uses">See my setup<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <img src="assets/posters/desk.webp?v=5" alt="A desk with a monitor showing code, a laptop, a keyboard, a coffee mug and a few records" width="1240" height="640" loading="lazy">
+          </article>
+          <article class="panel tile tile-contact">
+            <h3>Have something to build?</h3>
+            <div><p>Tell me about it. It is <span data-home-clock>working hours</span> in Mumbai, and I reply by email.</p>
+              <div class="actions"><a class="button primary" href="#contact">Get in touch</a><a class="button" href="#contact" data-book-call>Book a call</a></div></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="toolbox section" id="toolbox" aria-labelledby="toolbox-title">
+    <section class="section" id="work" data-space="work" data-title="Work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="rule" aria-hidden="true"></div>
+        <div class="features" id="features">
+          <div class="features-start"><h2 class="lines" id="work-title"><span class="line"><span>Work</span></span></h2><p>Open one to read the problem, the approach, and the outcome.</p><div class="chips" id="work-filters" role="group" aria-label="Filter projects by type"></div></div>
+          <div class="features-end" id="features-end"><p>Have something to build?</p><a class="button" href="#contact">Get in touch</a></div>
+        </div>
+        <p class="sr-only" id="work-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="toolbox section" id="toolbox" data-space="toolbox" data-title="Capabilities" aria-labelledby="toolbox-title">
       <div class="wrap">
         <div class="heading"><h2 class="lines" id="toolbox-title"><span class="line"><span>Capabilities</span></span></h2><p>The four areas I cover, with the tools I use in each.</p></div>
+        <div class="rule" aria-hidden="true"></div>
         <div class="capability-grid" id="capability-grid"></div>
       </div>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-title">
+    <section class="about section" id="about" data-space="about" data-title="About" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-copy">
           <h2 class="lines" id="about-title"><span class="line"><span>About</span></span></h2>
@@ -116,14 +166,16 @@
         </div></div>
       </div>
       <div class="wrap experience" id="experience">
-        <h3>Experience</h3>
+        <div class="heading"><h3>Experience</h3></div>
+        <div class="rule" aria-hidden="true"></div>
         <ol id="experience-list"></ol>
       </div>
     </section>
 
-    <section class="process section" id="process" aria-labelledby="process-title">
+    <section class="process section" id="process" data-space="about" data-title="About" aria-labelledby="process-title">
       <div class="wrap">
         <div class="heading"><h2 class="lines" id="process-title"><span class="line"><span>How I work</span></span></h2></div>
+        <div class="rule" aria-hidden="true"></div>
         <ol class="steps" id="steps"></ol>
         <div class="panel clock-row">
           <div><span class="quiet">Mumbai</span><strong id="home-clock">--:--</strong><span class="quiet" id="home-date"></span></div>
@@ -137,19 +189,21 @@
       </div>
     </section>
 
-    <section class="writing section" id="writing" aria-labelledby="writing-title">
+    <section class="writing section" id="writing" data-space="writing" data-title="Writing" aria-labelledby="writing-title">
       <div class="wrap">
         <div class="heading"><h2 class="lines" id="writing-title"><span class="line"><span>Writing</span></span></h2><label class="note-search"><span class="sr-only">Search articles</span><input id="note-search" type="search" placeholder="Search articles"></label></div>
+        <div class="rule" aria-hidden="true"></div>
         <ul class="note-list" id="note-list"></ul>
       </div>
     </section>
 
-    <section class="uses section" id="uses" aria-labelledby="uses-title">
+    <section class="uses section" id="uses" data-space="uses" data-title="Setup" aria-labelledby="uses-title">
       <div class="wrap">
         <div class="heading"><h2 class="lines" id="uses-title"><span class="line"><span>Setup</span></span></h2><p>The desk and software behind the work. Type on your keyboard and this one follows.</p></div>
+        <div class="rule" aria-hidden="true"></div>
         <div class="setup-grid">
           <div class="panel desk-panel"><div class="stage desk-stage" id="stage-desk" role="img" aria-label="A desk with a monitor showing code, a laptop, a keyboard, a coffee mug and a few records" data-cursor="Drag to turn">
-            <img class="stage-poster" src="assets/posters/desk.webp?v=4" alt="" width="1240" height="640" loading="lazy">
+            <img class="stage-poster" src="assets/posters/desk.webp?v=5" alt="" width="1240" height="640" loading="lazy">
           </div></div>
           <div class="panel drivers">
             <div class="stage keycap-stage" id="stage-keycaps" data-cursor="Press a key" aria-hidden="true">
@@ -168,11 +222,13 @@
       </div>
     </section>
 
-    <section class="guestbook section" id="guestbook" aria-labelledby="guestbook-title">
+    <section class="guestbook section" id="guestbook" data-space="guestbook" data-title="Guestbook" aria-labelledby="guestbook-title">
+      <div class="wrap">
+        <div class="heading"><h2 class="lines" id="guestbook-title"><span class="line"><span>Guestbook</span></span></h2><p>Leave a short note. It will appear here for the next visitor.</p></div>
+        <div class="rule" aria-hidden="true"></div>
+      </div>
       <div class="wrap guestbook-grid">
         <div>
-          <h2 class="lines" id="guestbook-title"><span class="line"><span>Guestbook</span></span></h2>
-          <p class="guestbook-lede">Leave a short note. It will appear here for the next visitor.</p>
           <p class="quiet" id="wall-count" aria-live="polite"></p>
           <ul id="wall"></ul>
         </div>
@@ -188,7 +244,7 @@
       </div>
     </section>
 
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
+    <section class="contact section" id="contact" data-space="contact" data-title="Get in touch" aria-labelledby="contact-title">
       <div class="wrap"><div class="panel contact-panel">
         <div>
           <h2 class="lines" id="contact-title"><span class="line"><span>Get in touch</span></span></h2>
@@ -214,10 +270,11 @@
   </main>
 
   <footer class="footer">
+    <div class="wrap"><div class="rule" aria-hidden="true"></div></div>
     <div class="footer-row wrap">
       <span>© <span id="year">2026</span> Shubham Sutar</span>
       <span>No tracking on this site.</span>
-      <a class="button small to-top" href="#home">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11l6-6 6 6"/></svg></a>
+      <a class="button small to-top" href="#main">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11l6-6 6 6"/></svg></a>
     </div>
     <div class="footer-name" id="footer-name"><p>Shubham Sutar</p></div>
   </footer>
@@ -239,18 +296,14 @@
 
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-  <div class="cursor" id="cursor" popover="manual" aria-hidden="true">
+  <div class="cursor" id="cursor" data-mode="none" popover="manual" aria-hidden="true">
     <div class="cursor-ring"><svg viewBox="0 0 100 100"><defs><path id="cursor-path" d="M50 50m-33.500 0a33.500 33.500 0 1 1 67 0a33.500 33.500 0 1 1 -67 0"/></defs><circle class="band" cx="50" cy="50" r="37.500"/><circle class="rim" cx="50" cy="50" r="49.300"/><circle class="rim" cx="50" cy="50" r="25.700"/><circle class="shine" cx="50" cy="50" r="49.300" pathLength="100"/><text textLength="210" lengthAdjust="spacing"><textPath href="#cursor-path"></textPath></text></svg></div>
-    <i class="cursor-outline"></i>
     <div class="cursor-core">
       <svg class="cursor-mark" viewBox="0 0 40 24"><use href="#loop"/></svg>
-      <svg class="cursor-arrow" viewBox="0 0 30 30"><path class="edge" d="M2 2 11 27 15.200 15.200 27 11Z"/><path fill="url(#arrow-light)" d="M2 2 27 11 15.200 15.200Z"/><path fill="url(#arrow-shade)" d="M2 2 15.200 15.200 11 27Z"/><path class="fold" d="M2.600 2.600 15.200 15.200"/></svg>
     </div>
   </div>
   <svg width="0" height="0" class="sr-only" aria-hidden="true"><defs>
     <linearGradient id="loop-paint" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#6b9bff"/></linearGradient>
-    <linearGradient id="arrow-light" x1="2" y1="2" x2="26" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c3d6ff"/></linearGradient>
-    <linearGradient id="arrow-shade" x1="2" y1="2" x2="13" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#a9c5ff"/><stop offset="1" stop-color="#3f6fe0"/></linearGradient>
     <g id="loop" fill="none" stroke="url(#loop-paint)" stroke-width="3" stroke-linecap="round"><path d="M22.5 9.2C25.4 5.6 28 4 31 4a8 8 0 0 1 0 16c-8.5 0-13.500-16-22-16a8 8 0 0 0 0 16c3 0 5.600-1.600 8.500-5.200"/></g>
   </defs></svg>
   <noscript><p class="wrap">This portfolio needs JavaScript to show projects and articles.</p></noscript>

@@ -1,13 +1,13 @@
 {
   "profile": {
     "name": "Shubham Sutar",
-    "role": "Full stack AI engineer",
+    "role": "AI Full-Stack Engineer",
     "location": "Mumbai, India",
     "timeZone": "Asia/Kolkata",
     "intro": "I work across design, front end, back end, and applied AI, and stay with a product from the first prototype through release.",
     "about": [
       "I design and build web products and AI tools, end to end.",
-      "I am a full stack AI engineer based in Mumbai. I make complex systems clear and dependable for the people who use them.",
+      "I am an AI full-stack engineer based in Mumbai. I make complex systems clear and dependable for the people who use them.",
       "My work covers the full stack, from product framing and interface design to backend architecture. I care about the details of interaction and about systems that stay reliable after launch.",
       "Outside work, I spend my time on hiking trails, collecting records, and making good coffee."
     ],
@@ -150,6 +150,7 @@
       "type": "Open-source library",
       "category": "Open source",
       "visual": "toast",
+      "tone": "blue",
       "description": "A tiny notification library where one toast springs, squashes, and morphs in place instead of stacking up in the corner.",
       "stack": [
         "React",
@@ -176,6 +177,7 @@
       "type": "Web app",
       "category": "Web app",
       "visual": "typing",
+      "tone": "amber",
       "description": "A browser-based typing practice room with live feedback, custom sound, and a quiet interface that makes repetition feel rewarding.",
       "stack": [
         "Next.js",
@@ -202,6 +204,7 @@
       "type": "Product platform",
       "category": "Web app",
       "visual": "course",
+      "tone": "violet",
       "description": "A course platform that gives learners a clear path through each lesson and gives instructors a useful view of what is working.",
       "stack": [
         "Next.js",
@@ -228,6 +231,7 @@
       "type": "Mobile app",
       "category": "Mobile",
       "visual": "ledger",
+      "tone": "green",
       "description": "A personal finance companion that keeps separate wallets honest and makes it easy to understand where the month went.",
       "stack": [
         "React Native",
@@ -254,6 +258,7 @@
       "type": "AI product",
       "category": "AI",
       "visual": "pitch",
+      "tone": "rose",
       "description": "A pitch room where founders can share early ideas, get structured feedback, and learn from the questions a community asks.",
       "stack": [
         "Next.js",
@@ -280,6 +285,7 @@
       "type": "Browser tool",
       "category": "Open source",
       "visual": "convert",
+      "tone": "steel",
       "description": "A private file converter that processes images, audio, and video locally in the browser — no upload queue, no account.",
       "stack": [
         "Next.js",

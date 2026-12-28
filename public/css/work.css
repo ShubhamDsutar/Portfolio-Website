@@ -1,133 +1,114 @@
-/* The wheel of project names, the deck of cards that turns with it, and their small moving previews. */
+/* Selected work on the landing page: names, the lines that mark your place, and the project cards. Their pictures are in art.css. */
 
+/* A link to the section lands exactly where it locks into place */
+.work {
+  scroll-margin-top: -20px;
+}
+.work-all {
+  display: flex;
+  justify-content: center;
+  padding-block: 8px clamp(24px, 4vw, 56px);
+}
+
+/* While pinned, the section stays put for as many pixels of scroll as js/sections/projects.js puts in --run */
+.work-track.is-pinned {
+  height: calc(100svh - 68px + var(--run, 0px));
+}
+.work-track.is-pinned .work-pin {
+  position: sticky;
+  top: 68px;
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 68px);
+}
+.work-track:not(.is-pinned) {
+  padding-block: clamp(44px, 5vw, 70px);
+}
 .showcase {
   display: grid;
-  grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.36fr) 84px minmax(0, 1fr);
   gap: 28px;
+  align-items: center;
 }
 
-/* Names. js/effects/option-wheel.js places each one along the curve. */
-.wheel-side {
-  position: relative;
+/* Names: every project once, in order. --near runs from 0 to 1 as a project becomes the current one. */
+.showcase {
+  --row: min(4.125rem, (100svh - 260px) / var(--count, 6));
 }
-.wheel {
-  --fade-out: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  position: relative;
-  height: 100%;
-  margin-left: -48px;
-  overflow: clip;
-  border-radius: 20px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  mask-image: var(--fade-out);
+.work-names {
+  border-radius: 12px;
 }
-.wheel.is-dragging {
-  cursor: grabbing;
-}
-.wheel:focus-visible {
-  outline: none;
-}
-.wheel:focus-visible .wheel-name[aria-selected="true"] {
-  text-decoration: underline 2px var(--accent);
-  text-underline-offset: 0.2em;
-}
-.wheel-name {
-  position: absolute;
-  top: 50%;
-  left: 48px;
-  color: color-mix(in srgb, var(--ink) calc(var(--near, 0) * 100%), var(--quiet));
-  font-size: clamp(2.25rem, 4vw, 3.625rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  transform-origin: left center;
-  cursor: pointer;
-  will-change: transform, opacity;
-}
-.wheel-steps {
-  position: absolute;
-  bottom: 14px;
-  left: 0;
+.work-name {
   display: flex;
   align-items: center;
-  gap: 6px;
+  height: var(--row);
+  color: color-mix(in srgb, var(--ink) calc(var(--near, 0) * 100%), #63676f);
+  font-size: min(clamp(1.625rem, 3.3vw, 2.75rem), var(--row) * 0.72);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.wheel-steps button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--panel);
-  color: var(--ink);
-  transition:
-    background-color 0.2s,
-    opacity 0.2s;
-}
-.wheel-steps button:hover {
-  background: var(--panel-3);
-}
-.wheel-steps button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.wheel-steps svg {
-  width: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wheel-steps .quiet {
-  margin-left: 8px;
-  font-variant-numeric: tabular-nums;
+.work-name:hover {
+  color: color-mix(in srgb, var(--ink) max(var(--near, 0) * 100%, 60%), #63676f);
 }
 
-/* Cards. They share one grid cell, so the deck is as tall as the tallest, and turn from there. */
-.deck {
-  --peek: 84px;
-  display: grid;
-  margin-inline: -40px calc(var(--gutter) * -1);
-  padding: var(--peek) var(--gutter) var(--peek) 40px;
-  overflow: clip;
+/* Lines: a scale beside the names. The ones near your place reach out towards the card. */
+.work-lines {
+  position: relative;
+  align-self: center;
+  height: calc(var(--row) * var(--count, 6));
   cursor: pointer;
+}
+.work-lines i {
+  position: absolute;
+  top: calc(var(--at) * 100%);
+  right: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) calc(var(--near, 0) * 100%), rgba(255, 255, 255, 0.2));
+  transform-origin: right;
+  scale: calc(0.2 + var(--near, 0) * 0.45) 1;
+}
+.work-lines .is-project {
+  background: color-mix(in srgb, var(--accent) calc(var(--near, 0) * 100%), rgba(255, 255, 255, 0.5));
+  scale: calc(0.36 + var(--near, 0) * 0.64) 1;
+}
+
+/* Cards share one grid cell, so the deck is as tall as the tallest. The next one slides up over the last. */
+.deck {
+  display: grid;
+  --spill: min(24px, var(--gutter)); /* room for thickness, shadow and tilt */
+  margin: -14px calc(var(--spill) * -1) -50px;
+  padding: 14px var(--spill) 50px;
+  overflow: clip;
   touch-action: pan-y;
-  mask-image: linear-gradient(transparent, #000 calc(var(--peek) * 0.8), #000 calc(100% - var(--peek) * 0.8), transparent);
 }
 .deck > .project {
   grid-area: 1 / 1;
-  transform-origin: left center;
+  transform-origin: 50% 20%;
   will-change: transform, opacity;
 }
-/* On a short laptop screen the picture gives way, so names, card and arrows still fit together. */
+.deck .project:not(.is-current) .preview * {
+  animation-play-state: paused !important;
+}
 @media (min-width: 861px) {
   .deck .preview {
-    height: clamp(236px, 100svh - 560px, 310px);
+    height: clamp(196px, 100svh - 500px, 460px);
   }
 }
 .project {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--panel);
-  transition:
-    border-color 0.25s,
-    background-color 0.25s;
-}
-.project:hover {
-  border-color: var(--line-strong);
-  background: #191a1d;
+  border-radius: 28px;
+  overflow: hidden;
 }
 .project-copy {
   display: grid;
+  color: rgba(255, 255, 255, 0.76);
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 16px;
   align-items: baseline;
@@ -137,8 +118,8 @@
   grid-column: 1 / -1;
 }
 .project h3 {
-  font-size: 1.375rem;
-  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  letter-spacing: -0.045em;
 }
 .project h3 button {
   padding: 0;
@@ -153,7 +134,6 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  border-radius: 22px;
 }
 .project h3 button:focus-visible {
   outline: none;
@@ -166,13 +146,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--quiet);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.9375rem;
 }
 .sample {
   padding: 1px 9px;
-  border: 1px solid var(--line-strong);
   border-radius: 99px;
+  background: var(--well-face);
+  box-shadow: var(--well);
   color: var(--soft);
   font-size: 0.8125rem;
   line-height: 1.6;
@@ -185,7 +166,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
-  color: var(--quiet);
   font-size: 0.9375rem;
 }
 .stack li {
@@ -205,301 +185,4 @@
   color: var(--ink);
   text-underline-offset: 4px;
   text-decoration-color: var(--accent);
-}
-
-.preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(230px, 24vw, 310px);
-  border-radius: 15px;
-  overflow: hidden;
-  color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.35;
-  background: radial-gradient(70% 90% at 50% 0, #34373e, #202226 70%);
-}
-.preview strong {
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.preview .window {
-  width: min(76%, 400px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 13px;
-  background: #131416;
-  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.8);
-}
-.pv-toast {
-  position: relative;
-  width: min(72%, 320px);
-  height: 60px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: #131416;
-  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.8);
-  transition: width 0.6s 0.7s var(--ease);
-}
-.pv-toast > div {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 18px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: opacity 0.3s 0.7s;
-}
-.pv-toast i {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid #3c3f46;
-  border-top-color: var(--ink);
-  animation: turn 1s linear infinite;
-}
-.pv-toast .done {
-  opacity: 0;
-}
-.pv-toast .done i {
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: var(--accent);
-  animation: none;
-}
-.pv-toast .done i::after {
-  content: "";
-  width: 9px;
-  height: 5px;
-  border: solid #0f1012;
-  border-width: 0 0 2px 2px;
-  rotate: -45deg;
-  translate: 0 -1px;
-}
-.is-playing .pv-toast {
-  width: 206px;
-}
-.is-playing .pv-toast .busy {
-  opacity: 0;
-}
-.is-playing .pv-toast .done {
-  opacity: 1;
-  transition-delay: 0.9s;
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
-}
-.pv-typing {
-  padding: 20px;
-}
-.pv-typing header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 14px;
-  color: var(--quiet);
-  font-size: 0.9375rem;
-}
-.pv-typing strong {
-  color: var(--ink);
-  font-size: 1.625rem;
-  line-height: 1;
-}
-.pv-row {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 4px;
-}
-.pv-row b {
-  display: grid;
-  place-items: center;
-  width: 8.6%;
-  aspect-ratio: 1.08;
-  border-radius: 6px;
-  background: #26282c;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-.is-playing .pv-row b {
-  animation: tap 2.6s calc(var(--i) * 105ms) infinite;
-}
-@keyframes tap {
-  0%,
-  12%,
-  100% {
-    background: #26282c;
-    color: inherit;
-  }
-  4% {
-    background: var(--accent);
-    color: #0f1012;
-  }
-}
-.pv-course {
-  padding: 22px;
-}
-.pv-course strong {
-  display: block;
-  font-size: 1.375rem;
-}
-.pv-course svg {
-  display: block;
-  width: 100%;
-  margin: 10px 0 16px;
-  overflow: visible;
-}
-.pv-course path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-}
-.is-playing .pv-course path {
-  animation: draw 1.6s var(--ease);
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.pv-steps {
-  display: flex;
-  gap: 5px;
-}
-.pv-steps i {
-  flex: 1;
-  height: 4px;
-  border-radius: 4px;
-  background: #d8dade;
-}
-.pv-steps i:nth-child(n + 4) {
-  background: #34373d;
-}
-.preview .pv-ledger {
-  width: min(60%, 260px);
-  padding: 20px 22px;
-}
-.pv-ledger > span {
-  color: var(--quiet);
-  font-size: 0.9375rem;
-}
-.pv-ledger strong {
-  display: block;
-  font-size: 1.75rem;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.pv-bars {
-  display: flex;
-  align-items: end;
-  gap: 6px;
-  height: 66px;
-  margin: 14px 0;
-}
-.pv-bars i {
-  flex: 1;
-  height: var(--h);
-  border-radius: 4px;
-  background: #43464e;
-  transform-origin: bottom;
-}
-.pv-bars i:nth-child(6) {
-  background: var(--accent);
-}
-.is-playing .pv-bars i {
-  animation: grow 0.9s calc(var(--i) * 50ms) var(--ease) both;
-}
-@keyframes grow {
-  from {
-    transform: scaleY(0.04);
-  }
-}
-.pv-line {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 11px;
-  border-top: 1px solid var(--line);
-  color: var(--soft);
-  font-size: 0.9375rem;
-}
-.pv-pitch {
-  padding: 22px;
-}
-.pv-pitch strong {
-  display: block;
-  margin-bottom: 14px;
-  font-size: 1.25rem;
-}
-.pv-score {
-  display: grid;
-  grid-template-columns: 70px 1fr 16px;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  color: var(--soft);
-  font-size: 0.9375rem;
-}
-.pv-score i {
-  height: 5px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #d8dade var(--v), #34373d var(--v));
-}
-.is-playing .pv-score i {
-  animation: fill 1s var(--ease);
-}
-@keyframes fill {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-.pv-convert {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: min(72%, 330px);
-}
-.pv-file {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 108px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: #131416;
-  font-weight: 600;
-  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.8);
-}
-.pv-file:last-child {
-  background: #e6e8ec;
-  color: #111214;
-}
-.pv-track {
-  flex: 1;
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat rgba(255, 255, 255, 0.14);
-}
-.is-playing .pv-track {
-  animation: load 1.5s var(--ease);
-}
-@keyframes load {
-  from {
-    background-size: 0 100%;
-  }
-  to {
-    background-size: 100% 100%;
-  }
 }

@@ -1,0 +1,200 @@
+/* The large panels at the end of the landing page. The projects above them are in work.css. */
+
+.home-heading {
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+.home-heading h2 {
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+/* Panels: one large, one smaller, then the other way round, then one across */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 470px;
+  padding: clamp(24px, 2.8vw, 38px);
+  border-radius: 28px;
+  overflow: hidden;
+}
+.tile-wide {
+  grid-column: span 7;
+}
+.tile-slim {
+  grid-column: span 5;
+}
+.tile h3 {
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+}
+.tile > .more {
+  margin-top: auto;
+}
+.more {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+.more svg {
+  width: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s var(--ease);
+}
+.more:hover svg {
+  translate: 4px 0;
+}
+.tile-about h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 15ch;
+}
+.tile-about .stage {
+  position: absolute;
+  right: -5%;
+  bottom: -5%;
+  width: 78%;
+  aspect-ratio: 1.34;
+}
+.tile-skills ul {
+  width: 100%;
+  margin: 14px 0 20px;
+}
+.tile-skills li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 16px;
+  padding: 13px 0;
+}
+.tile-skills li + li,
+.tile-notes li + li {
+  border-top: 1px solid var(--line);
+}
+.tile-skills strong {
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.tile-skills li span {
+  display: flex;
+  gap: 6px;
+}
+.tile-skills li p {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.tile-notes ul {
+  width: 100%;
+  margin: 14px 0 20px;
+}
+.tile-notes button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.tile-notes strong {
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  transition: color 0.2s;
+}
+.tile-notes button:hover strong {
+  color: var(--accent);
+}
+.tile-setup {
+  flex-flow: row wrap;
+  align-content: flex-start;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+.tile-setup > .more {
+  margin-top: 0;
+}
+.tile-setup img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+/* The sea again, to end where the page began */
+.tile-contact {
+  grid-column: 1 / -1;
+  min-height: 440px;
+  justify-content: flex-end;
+  gap: 26px;
+  background:
+    linear-gradient(rgba(9, 20, 44, 0), rgba(9, 14, 26, 0.62)),
+    url("../assets/posters/sea.webp") 50% 42% / cover;
+}
+.tile-contact h3 {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+.tile-contact > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 48px;
+  width: 100%;
+}
+.tile-contact p {
+  max-width: 52ch;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 860px) {
+  .tile-wide,
+  .tile-slim {
+    grid-column: 1 / -1;
+  }
+  .tile {
+    min-height: 0;
+    border-radius: 24px;
+  }
+  .tile-about .stage {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    width: 108%;
+    margin: 4px 0 8px;
+  }
+  .tile-setup img {
+    position: static;
+    margin: 14px 0 0;
+  }
+  .tile-contact {
+    min-height: 420px;
+  }
+}

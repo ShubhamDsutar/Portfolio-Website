@@ -28,6 +28,12 @@
     margin: 0;
   }
 }
+@media (max-width: 960px) {
+  .nav > a,
+  .nav-more > button {
+    padding-inline: 9px;
+  }
+}
 @media (max-width: 860px) {
   .nav,
   .nav-book {
@@ -37,55 +43,62 @@
     display: grid;
     margin-right: -10px;
   }
-  .hero-grid,
   .about-grid,
   .guestbook-grid,
   .contact-panel {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-grid {
-    min-height: 0;
-  }
-  .hero-stage {
-    order: -1;
-    min-height: 0;
-    height: min(78vw, 46svh);
-    margin: 0;
+  .hero-sea::after {
+    background: linear-gradient(transparent 18%, rgba(4, 30, 74, 0.3) 34%, rgba(8, 20, 40, 0.55) 60%, rgba(15, 16, 18, 0.88) 82%, var(--bg));
   }
   .hero h1 {
-    font-size: min(21.4vw, 9.5rem);
+    font-size: 23.6cqw;
+    line-height: 0.88;
+    white-space: normal;
   }
-  .hero-copy {
-    padding-block: 4px 32px;
+  .hero-lead {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .facts {
     grid-template-columns: 1fr 1fr;
   }
+  /* The card carries the project's name here, so the lines run across above it instead */
   .showcase {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 20px;
   }
-  .wheel {
-    height: 190px;
+  .work-names {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  .wheel-name {
-    font-size: 2.125rem;
+  .work-lines {
+    height: 30px;
   }
-  .wheel-steps {
-    top: 0;
-    right: 0;
+  .work-lines i {
+    top: auto;
+    right: auto;
     bottom: 0;
-    left: auto;
-    flex-direction: column;
-    justify-content: center;
+    left: calc(var(--at) * 100%);
+    width: 2px;
+    height: 100%;
+    margin: 0 0 0 -1px;
+    transform-origin: bottom;
+    scale: 1 calc(0.24 + var(--near, 0) * 0.4);
   }
-  .wheel-steps .quiet {
-    margin: 0;
+  .work-lines .is-project {
+    scale: 1 calc(0.42 + var(--near, 0) * 0.58);
   }
-  .deck {
-    --peek: 36px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+  .deck .preview {
+    height: clamp(136px, 100svh - 610px, 280px);
+  }
+  /* The Ask button would cover the card for as long as the section holds still */
+  body:has(.work-track.is-holding) .ask-toggle {
+    opacity: 0;
+    visibility: hidden;
   }
   .heading {
     flex-direction: column;
@@ -128,11 +141,20 @@
   .project-copy {
     grid-template-columns: minmax(0, 1fr);
   }
-  .preview {
-    height: 240px;
+  #project-filters button,
+  #work-filters button {
+    padding-inline: 8px;
+    font-size: 0.8125rem;
   }
-  .preview .window {
-    width: 84%;
+  .work-inner .heading {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .work-inner .rule {
+    margin-bottom: 16px;
+  }
+  #reader-body .preview {
+    height: 240px;
   }
   .tool-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

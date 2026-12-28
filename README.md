@@ -47,14 +47,16 @@ public/                what the browser loads
   css/                 one file per part of the page
     base.css           colours, font, page defaults (start here)
     components.css     buttons, panels, filters: anything used in several sections
-    header, hero, work, capabilities, about, setup, contact
+    art.css            project pictures and colours
+    header, hero, home, work, collection, capabilities, about, setup, contact
     overlays.css       assistant, dialogs, toasts, cursor
     responsive.css     phones and tablets, reduced motion; loaded last
   js/
     main.js            starts everything
-    sections/          fills in and runs parts of the page: render, projects, dialogs, forms, assistant, clocks
-    effects/           cursor, headline motion, button edge light, footer name, project wheel, dropdowns
-    scenes/            the four 3D scenes, and the stage they share
+    spaces.js          shows one space at a time (Work, About, Writing…) between the same header and footer
+    sections/          fills in and runs parts of the page: render, home, projects, collection, art, dialogs, forms, assistant, clocks
+    effects/           cursor, headline motion, button edge light, footer name, dropdowns, card tilt, the sea on the landing screen
+    scenes/            the three 3D scenes, and the stage they share
   assets/ fonts/       images, brand icons, typeface
   vendor/              Three.js r188 (MIT), and the React Bits licence
 server/                Express API, SQLite storage, assistant, email
@@ -65,10 +67,16 @@ _archive/              older versions and screenshots. The site doesn't use it; 
 
 - **Colours:** graphite and one blue accent, set once at the top of `public/css/base.css`. The 3D scenes read the same values, so changing `--accent` or the `--render-` greys there recolours them too. The stills in `public/assets/posters` are pictures and keep the old colours.
 - **Motion:** `public/js/effects/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
-- **Project wheel:** names, cards and filters all come from `content.json`, so adding a project there is enough. With five or more in a category the wheel goes round; with fewer it stops at the ends. `STIFFNESS` in `public/js/effects/option-wheel.js` sets how fast it turns.
-- **Cursor:** `public/js/effects/cursor.js`. Add `data-cursor="Your words"` to any area to change the ring's wording there. Buttons get the outline instead; the `OUTLINED` list says which.
+- **Landing sea:** colours, camera angle and distance are set in `initSea()` in `public/js/main.js`. If you change them much, replace the still in `public/assets/posters/sea.webp` too.
+- **Landing page:** the selected work holds still while you scroll through it; under it, the large panels fill from `content.json` too, apart from their headings, which are in `public/index.html`.
+- **Work tab:** every project in a zigzag, in the order they have in `content.json`: first on the left, next on the right, and so on.
+- **Project colours and pictures:** `"tone"` in `content.json` is one of `blue`, `amber`, `violet`, `green`, `rose` or `steel` (defined at the top of `public/css/art.css`). `"visual"` names a scene in `public/js/sections/art.js`.
+- **Selected work (landing page):** names, cards, lines and filters all come from `content.json`, so adding a project there is enough. One scroll, swipe or Page Down moves one project. `REST` in `public/js/sections/projects.js` is how long the wheel must pause before the next one counts; raise it if a mouse still skips. Screens too short to hold the section scroll normally, with a sideways swipe between projects.
+- **Spaces:** each section in `public/index.html` has a `data-space`; sections that share one appear together. To add a space, give a section a new `data-space`, a `data-title` and an `id`, then link to `#id` in the menu.
+- **Depth:** the card and button surfaces, edges, shadows and diagonal lines are set once in `public/css/base.css` (`--face`, `--rim`, `--slab`, `--key-face`, `--key-blue`, `--key`, `--well`, `--hatch`). The line under a heading is `<div class="rule">`.
+- **Pointer:** `public/js/effects/cursor.js`. The visitor's own pointer everywhere, and a ring of text over things you can press, open or turn. The ring says the control's name; add `data-cursor="Your words"` to change it. The `PLAIN` list names the places that never get the ring.
 - **3D:** every scene is built in code, loads only when it's near the screen, and pauses when it's off it. A still image shows while it loads, or if the device can't run WebGL. Visitors who ask for reduced motion get still scenes they can turn by hand.
 
-The footer name, the lit edge on buttons and the wheel of project names are ports of [Shape Waves, Specular Button and Option Wheel by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use them in this site freely, but not sell or redistribute the components themselves, so keep the licence file and the notice at the top of each script. To change the name, edit the text in the footer of `public/index.html`.
+The sea on the landing screen, the footer name and the lit edge on buttons are ports of [Gradient Waves, Shape Waves and Specular Button by React Bits](https://reactbits.dev) (MIT + Commons Clause). You can use them in this site freely, but not sell or redistribute the components themselves, so keep the licence file and the notice at the top of each script. To change the name, edit the text in the footer of `public/index.html`.
 
 The font is Geist (SIL Open Font License), hosted locally.
