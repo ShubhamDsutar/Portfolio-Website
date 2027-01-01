@@ -69,7 +69,7 @@ _archive/              older versions and screenshots. The site doesn't use it; 
 - **Motion:** `public/js/effects/motion.js` holds the headline and case-study motion. It stays off for visitors who ask for reduced motion.
 - **Landing sea:** colours, camera angle and distance are set in `initSea()` in `public/js/main.js`. If you change them much, replace the still in `public/assets/posters/sea.webp` too.
 - **Landing page:** the selected work holds still while you scroll through it; under it, the large panels fill from `content.json` too, apart from their headings, which are in `public/index.html`.
-- **Work tab:** every project in a zigzag, in the order they have in `content.json`: first on the left, next on the right, and so on.
+- **Work tab:** every project, two to a row, in the order they have in `content.json`. The title sits above each card and the details below it. Phones show one to a row.
 - **Project colours and pictures:** `"tone"` in `content.json` is one of `blue`, `amber`, `violet`, `green`, `rose` or `steel` (defined at the top of `public/css/art.css`). `"visual"` names a scene in `public/js/sections/art.js`.
 - **Selected work (landing page):** the pictures, words, lines and filters all come from `content.json`, so adding a project there is enough. One scroll, swipe or Page Down moves one project. `REST` in `public/js/sections/projects.js` is how long the wheel must pause before the next one counts; raise it if a mouse still skips. Screens too short to hold the section scroll normally, with a sideways swipe between projects.
 - **New script files:** if you add one that `main.js` imports, add its `modulepreload` line in `public/index.html`. `npm test` tells you if the list is out of date.

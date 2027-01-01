@@ -3,7 +3,7 @@ import { $$, reducedMotion } from '../util.js';
 
 const LEAN = 4.5;                             // degrees at the edge of a card
 
-export function initTilt(selector = '.deck > .project, .feature-card, .capability, .note-list li:not(.none)') {
+export function initTilt(selector = '.feature-card, .capability, .note-list li:not(.none)') {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   let card = null, raf = 0, x = 0, y = 0;
 

@@ -145,8 +145,12 @@
 .deck .project:not(.is-current) .preview * {
   animation-play-state: paused !important;
 }
+/* 16:9 always; --tall is the height the screen has room for, and the width follows from it */
 .deck .project {
-  height: clamp(290px, 100svh - 330px, 680px);
+  --tall: clamp(290px, 100svh - 330px, 680px);
+  width: min(100%, var(--tall) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  place-self: center;
   cursor: pointer;
 }
 .deck .preview {

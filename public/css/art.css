@@ -74,12 +74,12 @@
   font-size: min(100cqw / 45, 100cqh / 30);
   font-weight: 500;
 }
-/* The product stands at an angle, and turns to face you when you point at it */
+/* The product stands at an angle, and turns to face you when you point at it (Work tab only) */
 :is(.project, .feature) .art {
   transform: perspective(70em) rotateX(6deg) rotateY(-13deg) rotateZ(1.5deg);
   transition: transform 0.9s var(--ease);
 }
-:is(.project, .feature):hover .art {
+.feature:hover .art {
   transform: perspective(70em) rotateX(2deg) rotateY(-4deg);
 }
 .art small {

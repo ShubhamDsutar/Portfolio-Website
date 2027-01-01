@@ -1,90 +1,49 @@
-/* The Work tab: every project in a zigzag. Pictures and colours are in art.css. */
+/* The Work tab: every project, two to a row. Pictures and colours are in art.css. */
 
-/* Projects in a zigzag. The page is split in two, and every card starts halfway down the one before
-   it, on the other side. The two corners left open hold the heading and a way to get in touch. */
-.features {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 72px 64px;
-  perspective: 1600px;
-}
-.features::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(transparent, var(--line-strong) 12%, var(--line-strong) 88%, transparent);
-}
+/* Two projects to a row, under the page heading */
 .features-start {
-  grid-area: 1 / 2;
-  padding-top: clamp(8px, 2vw, 30px);
-}
-.features-start p,
-.features-end p {
-  max-width: 30ch;
-  color: var(--ink);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  line-height: 1.45;
-  letter-spacing: -0.02em;
+  margin-bottom: 44px;
+  text-align: center;
 }
 .features-start h2 {
   font-size: clamp(2.75rem, 6.4vw, 5.25rem);
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
-.features-start p {
-  margin: 20px 0 26px;
+.features-start p,
+.features-end p {
+  max-width: 46ch;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
-.features-start .chips {
-  width: fit-content;
+.features-start p {
+  margin: 14px auto 0;
+}
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px 32px;
 }
 .features-end {
-  grid-area: var(--row) / var(--side);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 20px;
-  padding-bottom: clamp(8px, 2vw, 30px);
-}
-.feature,
-.feature-node {
-  grid-row: var(--row) / span 2;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
 }
 .feature {
   position: relative;
-  grid-column: var(--side);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
-/* The card is the picture alone; the words sit under it on the page */
+/* The card is the picture alone: the title sits above it and the details below */
 .feature-card {
   position: relative;
   border-radius: 30px;
   overflow: hidden;
-}
-/* Where each card meets the middle line */
-.feature-node {
-  grid-column: 1 / -1;
-  place-self: center;
-  position: relative;
-  width: 9px;
-  height: 9px;
-  background: var(--accent);
-}
-.feature-node::before {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: calc(-28px + (var(--side) - 1) * 37px);
-  width: 28px;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.55;
 }
 .feature .preview {
   flex: none;
@@ -94,7 +53,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 24px 6px 0;
+  padding: 16px 4px 0;
+  font-size: 0.875rem;
 }
 .feature-type {
   display: flex;
@@ -103,12 +63,11 @@
   gap: 10px;
 }
 .feature h3 {
-  margin: 8px 0 12px;
-  max-width: 100%;
-  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  margin: 0 4px 12px;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
   overflow-wrap: anywhere;
-  line-height: 1;
-  letter-spacing: -0.055em;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
 }
 .feature h3 button {
   padding: 0;
@@ -135,14 +94,17 @@
   outline-offset: 6px;
 }
 .feature-lede {
-  max-width: 46ch;
-  margin-bottom: 18px;
+  max-width: 52ch;
+  margin: 6px 0 12px;
   color: var(--soft);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
+.feature-copy .stack {
+  font-size: 0.8125rem;
+}
 .feature-go {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .feature:hover .feature-go svg {
   translate: 4px 0;
@@ -150,27 +112,14 @@
 
 @media (max-width: 1080px) {
   .features {
-    column-gap: 44px;
-  }
-  .feature-node::before {
-    left: calc(-18px + (var(--side) - 1) * 27px);
-    width: 18px;
+    column-gap: 20px;
   }
 }
-/* Phones: a plain stack, so no column can ever take room from the cards */
+/* Phones: one to a row, so the cards stay readable */
 @media (max-width: 720px) {
   .features {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-  }
-  .features::before,
-  .feature-node {
-    display: none;
-  }
-  .features > * {
-    width: 100%;
-    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
   .feature-card {
     border-radius: 26px;
@@ -180,17 +129,5 @@
   }
   .feature .art {
     font-size: min(100cqw / 45, 100cqh / 30);
-  }
-  .features-end {
-    padding-top: 12px;
-  }
-}
-/* With room to spare they still step from side to side */
-@media (min-width: 440px) and (max-width: 720px) {
-  .feature {
-    width: calc(100% - 28px);
-  }
-  .feature:nth-child(4n) {
-    align-self: flex-end;
   }
 }

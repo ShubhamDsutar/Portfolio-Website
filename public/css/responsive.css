@@ -81,7 +81,7 @@
     scale: 1 calc(0.42 + var(--near, 0) * 0.58);
   }
   .deck .project {
-    height: clamp(180px, 100svh - 750px, 520px);
+    --tall: clamp(180px, 100svh - 750px, 520px);
   }
   /* The Ask button would cover the card for as long as the section holds still */
   body:has(.work-track.is-holding) .ask-toggle {
@@ -151,7 +151,7 @@
     margin-top: 14px;
   }
   .deck .project {
-    height: clamp(180px, 100svh - 588px, 320px);
+    --tall: clamp(180px, 100svh - 588px, 320px);
   }
   .work-detail {
     gap: 13px;
@@ -167,8 +167,7 @@
   .work-points {
     display: none;
   }
-  #project-filters button,
-  #work-filters button {
+  #project-filters button {
     padding-inline: 8px;
     font-size: 0.8125rem;
   }

@@ -381,7 +381,7 @@
 }
 
 /* Cards lean towards the pointer (js/effects/tilt.js), with a sheen that follows it */
-:is(.deck, .capability-grid, .note-list) {
+:is(.capability-grid, .note-list) {
   perspective: 1400px;
 }
 .tilts {
