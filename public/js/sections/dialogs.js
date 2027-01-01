@@ -67,7 +67,7 @@ export function initDialogs(content) {
 
 function initSearch(content, open) {
   const dialog = $('#search'), input = $('#search-input'), results = $('#search-results'), hint = $('#search-hint');
-  const sections = [['home', 'Home', 'Introduction'], ['toolbox', 'Capabilities', 'What I do, and the skills behind it'], ['work', 'Selected work', 'Projects and case studies'], ['about', 'About', 'Story and working style'], ['experience', 'Experience', 'Roles so far'], ['process', 'Approach', 'Stages of an engagement'], ['writing', 'Writing', 'Articles on product and engineering'], ['uses', 'Workstation', 'Hardware and software'], ['guestbook', 'Guestbook', 'Leave a note'], ['contact', 'Contact', 'Send a message or book a call']];
+  const sections = [['home', 'Home', 'Introduction'], ['about', 'About', 'Story and working style'], ['toolbox', 'Capabilities', 'What I do, and the skills behind it'], ['work', 'Selected work', 'Projects and case studies'], ['experience', 'Experience', 'Roles so far'], ['process', 'Approach', 'Stages of an engagement'], ['writing', 'Writing', 'Articles on product and engineering'], ['uses', 'Workstation', 'Hardware and software'], ['guestbook', 'Guestbook', 'Leave a note'], ['contact', 'Contact', 'Send a message or book a call']];
   const index = [
     ...sections.map(([id, title, summary]) => ({ kind: 'section', id, title, summary, type: 'Section' })),
     ...content.projects.map((p) => ({ kind: 'case', id: p.id, title: p.title, summary: p.description, type: 'Project', extra: p.stack.join(' ') + p.category })),
