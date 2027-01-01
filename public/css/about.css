@@ -34,55 +34,193 @@
   font-size: 1.5rem;
   letter-spacing: -0.03em;
 }
-.experience li {
+/* Timeline: years, a line that fills as you read, and a card for each role */
+#experience-list {
+  --year: 150px;
+  position: relative;
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.55fr);
-  gap: 6px 32px;
-  padding: 22px 24px;
-  border: 1px solid;
-  border-color: var(--rim);
-  border-radius: 16px;
-  background: var(--face);
-  box-shadow: var(--slab-thin);
+  gap: 18px;
 }
-.experience li + li {
-  margin-top: 22px;
+#experience-list::before,
+#experience-list::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: calc(var(--year) + 8px);
+  width: 2px;
 }
-.experience time {
+#experience-list::before {
+  background: var(--line-strong);
+}
+#experience-list::after {
+  background: var(--accent);
+  transform: scaleY(var(--read, 0));
+  transform-origin: top;
+}
+.role {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--year) 18px minmax(0, 1fr);
+}
+.role time {
+  padding-top: 24px;
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
 }
-.experience li h3 {
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
+.role-dot {
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin: 29px 2px 0;
+  border: 3px solid var(--bg);
+  background: #565b66;
+  outline: 1px solid var(--line-strong);
+  transition: background-color 0.3s;
 }
-.experience .company {
-  color: var(--quiet);
+.role.is-read time {
+  color: var(--ink);
 }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  counter-reset: step;
+.role.is-read .role-dot {
+  background: var(--accent);
 }
-.steps li {
-  padding: 20px 22px 24px;
+.role-card,
+.step {
   border: 1px solid;
   border-color: var(--rim);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--face);
   box-shadow: var(--slab-thin);
-  counter-increment: step;
 }
-.steps h3::before {
-  content: counter(step) "  ";
-  white-space: pre;
+.role-card {
+  margin-left: 24px;
+}
+.role button,
+.step button {
+  display: flex;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.role h3 {
+  border-radius: inherit;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  letter-spacing: -0.035em;
+}
+.role button {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+}
+.role small {
+  display: block;
+  margin-top: 3px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.role svg {
+  flex: none;
+  width: 22px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.role .bar {
+  transform-origin: 50% 50%;
+  transition: transform 0.35s var(--ease);
+}
+.role.is-open .bar {
+  transform: scaleY(0);
+}
+.role-more,
+.step-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease),
+    visibility 0.45s;
+}
+.role.is-open .role-more,
+.step:has([aria-expanded="true"]) .step-more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.role-more > div,
+.step-more > p {
+  min-height: 0;
+  overflow: hidden;
+}
+.role-more p {
+  max-width: 68ch;
+  padding-inline: 24px;
+}
+.role-more .stack {
+  gap: 8px;
+  padding: 18px 24px 24px;
+}
+.role-more .stack li {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: var(--key-face);
+  box-shadow: var(--key);
+  color: var(--ink);
+}
+
+/* How I work: the chosen step takes the room */
+.steps {
+  display: flex;
+  gap: 18px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 250px;
+  cursor: pointer;
+  transition: flex-grow 0.55s var(--ease);
+}
+.step:has([aria-expanded="true"]) {
+  flex-grow: 1.9;
+  background: radial-gradient(90% 120% at 100% 0, rgba(44, 99, 220, 0.5), transparent 70%), var(--face);
+}
+.step h3 {
+  flex: 1;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.step button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  height: 100%;
+  padding: 22px 24px;
+}
+.step b {
   color: var(--accent);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
 }
-.steps h3 {
-  margin-bottom: 6px;
-  font-size: 1.125rem;
+.step-more p {
+  padding-inline: 24px;
+}
+.step:has([aria-expanded="true"]) .step-more {
+  padding-bottom: 24px;
 }
 .clock-row {
   display: grid;
@@ -121,11 +259,48 @@
 .clock-row .select-menu {
   width: 232px;
 }
+.overlap-slide {
+  position: relative;
+  margin-bottom: 14px;
+}
+.overlap-slide input {
+  position: absolute;
+  inset: -8px 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+}
+.overlap-slide input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 44px;
+  border: 3px solid var(--bg);
+  border-radius: 7px;
+  background: #fff;
+}
+.overlap-slide input::-moz-range-thumb {
+  width: 6px;
+  height: 38px;
+  border: 3px solid var(--bg);
+  border-radius: 7px;
+  background: #fff;
+}
+.overlap-pick {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.clock-row .overlap-pick strong {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: 0;
+}
 .overlap-track {
   display: grid;
   grid-template-columns: repeat(24, 1fr);
   gap: 3px;
-  margin-bottom: 12px;
 }
 .overlap-track i {
   height: 28px;

@@ -40,8 +40,8 @@ export function answerFromIndex(content, question) {
   const named = content.projects.find((p) => q.includes(p.title.toLowerCase()));
   if (named?.sample) return `${named.title} is a sample entry on this site, not finished work. It describes ${/^[aeiou]/i.test(named.type) ? 'an' : 'a'} ${named.type.toLowerCase()} built with ${list(named.stack)}.`;
   if (named) return `${named.title} is ${/^[aeiou]/i.test(named.type) ? 'an' : 'a'} ${named.type.toLowerCase()}. ${named.description} He built it with ${list(named.stack)}.`;
-  if (/\b(available|availability|hire|hiring|freelance|contract|book|call|contact|email|reach|rates?|price|cost)\b/.test(q)) return `${profile.availability.replace(/^Open/, 'Shubham is open')} The contact form at the bottom of this page is the best way to reach him, and you can use it to ask for a 30-minute call.`;
-  if (/\b(where|location|based|live|lives|timezone|time zone|remote|country|city)\b/.test(q)) return `Shubham is based in ${profile.location} and works remotely. The Approach section compares his working hours with yours.`;
+  if (/\b(available|availability|hire|hiring|freelance|contract|book|call|contact|email|reach|rates?|price|cost)\b/.test(q)) return `${profile.availability.replace(/^Open/, 'Shubham is open')} The contact form on the Get in touch page is the best way to reach him, and you can use it to ask for a 30-minute call.`;
+  if (/\b(where|location|based|live|lives|timezone|time zone|remote|country|city)\b/.test(q)) return `Shubham is based in ${profile.location} and works remotely. The About page compares his working hours with yours.`;
   if (/\b(experience|career|background|history|jobs?|roles?|years)\b/.test(q)) return experiences.map((x) => `${x.dates.replace(' — ', ' to ').toLowerCase()}: ${x.role}, ${x.company.replace(' · ', ', ')}.`).join('\n').replace(/^./gm, (c) => c.toUpperCase());
   if (/\b(process|approach|collaborat\w*|method)\b/.test(q)) return `He works in three steps: ${principles.map((p) => p.title.toLowerCase()).join('; ')}. ${principles[0].body}`;
   if (/\b(hobby|hobbies|fun|free time|spare time|outside|interests?)\b/.test(q)) return AWAY(profile);

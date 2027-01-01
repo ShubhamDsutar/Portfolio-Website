@@ -14,10 +14,10 @@ function readMessages(body) {
   return clean;
 }
 
-export function assistantRoutes({ db, limit, assistant, dailyLimit, log }) {
+export function assistantRoutes({ db, limit, answers, dailyLimit, log }) {
   const router = Router();
   router.post('/', limit(15, 10, 'That was a lot of questions. Try again in a few minutes.'), async (req, res) => {
-    const messages = readMessages(req.body);
+    const messages = readMessages(req.body), assistant = answers();
     res.writeHead(200, { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-cache, no-transform', 'x-accel-buffering': 'no' });
     const send = (data) => { if (!res.writableEnded && !res.destroyed) res.write(`data: ${JSON.stringify(data)}\n\n`); };
     const abort = new AbortController();

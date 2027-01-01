@@ -7,6 +7,7 @@ import { initCollection } from './sections/collection.js';
 import { initDialogs } from './sections/dialogs.js';
 import { initGuestbook, initContact } from './sections/forms.js';
 import { initAssistant } from './sections/assistant.js';
+import { initAbout } from './sections/about.js';
 import { initClocks } from './sections/clocks.js';
 import { initCursor } from './effects/cursor.js';
 import { initMotion } from './effects/motion.js';
@@ -87,12 +88,17 @@ initCursor();
 initSea();
 $('#year').textContent = new Date().getFullYear();
 
-const content = await fetch('data/content.json').then((response) => { if (!response.ok) throw new Error(`content.json: ${response.status}`); return response.json(); });
+const content = await fetch('data/content.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).catch((error) => {
+  // Most often a missing comma after an edit. Say so, instead of leaving an empty page.
+  $('#toasts').innerHTML = '<div class="toast">This page could not load its content. Reload to try again.</div>';
+  throw new Error(`data/content.json could not be read: ${error.message}`);
+});
 renderAll(content);
 initHome(content);
 initProjects(content);
 initCollection(content);
 initMotion();
+initAbout(content);
 initClocks();
 initDialogs(content);
 initGuestbook(content);

@@ -21,7 +21,9 @@ export function openDatabase(location) {
     CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS ai_usage (day TEXT PRIMARY KEY, answers INTEGER NOT NULL);
   `);
-  const q = (sql) => db.prepare(sql);
+  // Each statement is compiled once, then reused.
+  const compiled = new Map();
+  const q = (sql) => { if (!compiled.has(sql)) compiled.set(sql, db.prepare(sql)); return compiled.get(sql); };
   const noteFields = 'id, name, message, status, created_at AS createdAt';
   const messageFields = 'id, name, email, kind, preferred_time AS preferredTime, message, is_read AS isRead, emailed, created_at AS createdAt';
   const day = () => new Date().toISOString().slice(0, 10);

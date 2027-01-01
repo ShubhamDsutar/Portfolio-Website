@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import compression from 'compression';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { root } from './config.js';
+import { fresh } from './fresh.js';
 import { createAssistant } from './assistant.js';
 import { createMailer } from './mailer.js';
 import { guestbookRoutes } from './routes/guestbook.js';
@@ -15,8 +15,9 @@ import { adminRoutes } from './routes/admin.js';
 const publicDir = path.join(root, 'public');
 
 export function createApp({ config, db, assistant, mailer = createMailer(config.mail), log = console }) {
-  const content = JSON.parse(readFileSync(path.join(publicDir, 'data', 'content.json'), 'utf8'));
-  assistant ??= createAssistant({ content, config: config.ai });
+  // The assistant follows content.json, so an edit there needs no restart.
+  const answers = assistant ? () => assistant : fresh(path.join(publicDir, 'data', 'content.json'), (json) => createAssistant({ content: JSON.parse(json), config: config.ai }), log);
+  answers();                                               // a broken content file should stop the server, not the first visitor
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
@@ -29,7 +30,7 @@ export function createApp({ config, db, assistant, mailer = createMailer(config.
   app.use(compression({ filter: (req, res) => !String(res.getHeader('content-type')).startsWith('text/event-stream') && compression.filter(req, res) }));
 
   const api = express.Router();
-  const limit = (count, minutes, message, onlyFailures = false) => rateLimit({ windowMs: minutes * 60000, limit: count, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: message }, skipSuccessfulRequests: onlyFailures });
+  const limit = (count, minutes, message, { onlyFailures = false, onlySuccesses = false } = {}) => rateLimit({ windowMs: minutes * 60000, limit: count, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: message }, skipSuccessfulRequests: onlyFailures, skipFailedRequests: onlySuccesses });
   api.use((req, res, next) => {
     // Browsers send Origin with every cross-site write, so other sites can't post on a visitor's behalf.
     const origin = req.get('origin');
@@ -37,20 +38,17 @@ export function createApp({ config, db, assistant, mailer = createMailer(config.
     next();
   });
   api.use(express.json({ limit: '32kb' }));
-  api.get('/health', (req, res) => res.json({ ok: true, assistant: assistant.live ? 'ai' : 'index', email: Boolean(mailer) }));
+  api.get('/health', (req, res) => res.json({ ok: true, assistant: answers().live ? 'ai' : 'index', email: Boolean(mailer) }));
   api.use('/guestbook', guestbookRoutes({ db, limit, reviewAll: config.reviewAllNotes }));
   api.use('/contact', contactRoutes({ db, limit, mailer, log }));
-  api.use('/assistant', assistantRoutes({ db, limit, assistant, dailyLimit: config.ai.dailyLimit, log }));
+  api.use('/assistant', assistantRoutes({ db, limit, answers, dailyLimit: config.ai.dailyLimit, log }));
   api.use('/admin', adminRoutes({ db, limit, password: config.adminPassword, production: https }));
   api.use((req, res) => res.status(404).json({ error: 'No such endpoint.' }));
   app.use('/api', api);
 
   // Link previews need absolute addresses, so fill those in when SITE_URL is set.
-  app.get(['/', '/index.html'], (req, res) => {
-    let html = readFileSync(path.join(publicDir, 'index.html'), 'utf8');
-    if (config.siteUrl) html = html.replace('content="/assets/og.jpg', `content="${config.siteUrl}/assets/og.jpg`).replace('</title>', `</title>\n  <link rel="canonical" href="${config.siteUrl}/">\n  <meta property="og:url" content="${config.siteUrl}/">`);
-    res.set('cache-control', 'no-cache').type('html').send(html);
-  });
+  const page = fresh(path.join(publicDir, 'index.html'), (html) => (!config.siteUrl ? html : html.replace('content="/assets/og.jpg', `content="${config.siteUrl}/assets/og.jpg`).replace('</title>', `</title>\n  <link rel="canonical" href="${config.siteUrl}/">\n  <meta property="og:url" content="${config.siteUrl}/">`)), log);
+  app.get(['/', '/index.html'], (req, res) => res.set('cache-control', 'no-cache').type('html').send(page()));
   app.use(express.static(publicDir, {
     extensions: ['html'],
     setHeaders: (res, file) => res.set('cache-control', /[\\/](vendor|fonts|assets)[\\/]/.test(file) ? 'public, max-age=604800' : 'no-cache')

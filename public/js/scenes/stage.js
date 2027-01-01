@@ -96,7 +96,7 @@ export function mountStage(host, { fov = 32, exposure = 1, environment = 1, drag
   function requestRender() { if (!raf && !document.hidden) raf = requestAnimationFrame(step); }
 
   const trackPointer = (event) => {
-    if (event.pointerType === 'touch' && !spin.dragging) return;
+    if (!spin.dragging && (!visible || event.pointerType === 'touch')) return;
     const rect = host.getBoundingClientRect();
     pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);

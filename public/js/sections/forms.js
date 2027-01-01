@@ -45,9 +45,12 @@ export async function initGuestbook(content) {
 
 export function initContact(content) {
   const form = $('#contact-form'), kind = $('#contact-kind'), callField = $('#call-field');
+  let done = null;
+  /** Puts the empty form back after a message has gone. */
+  const again = () => { if (!done) return; done.replaceWith(form); done = null; form.reset(); kind.dispatchEvent(new Event('change')); };
   const sync = () => { callField.hidden = kind.value !== 'call'; };
   kind.addEventListener('change', sync); sync();
-  document.addEventListener('click', (event) => { if (event.target.closest('[data-book-call]')) { kind.value = 'call'; kind.dispatchEvent(new Event('change')); } });
+  document.addEventListener('click', (event) => { if (event.target.closest('[data-book-call]')) { again(); kind.value = 'call'; kind.dispatchEvent(new Event('change')); } });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -57,9 +60,10 @@ export function initContact(content) {
     const name = form.elements.name.value.trim().split(/\s+/)[0], email = form.elements.email.value.trim();
     const data = await submit(form, 'Sending', (body) => api('/contact', { method: 'POST', body: JSON.stringify(body) }));
     if (!data) return;
-    const done = document.createElement('div');
+    done = document.createElement('div');
     done.className = 'sent'; done.tabIndex = -1;
-    done.innerHTML = `<h3>Message sent.</h3><p>Thank you, ${e(name)}. I will reply to ${e(email)}.</p>`;
+    done.innerHTML = `<h3>Message sent.</h3><p>Thank you, ${e(name)}. I will reply to ${e(email)}.</p><button class="button" type="button">Write another message</button>`;
+    $('button', done).addEventListener('click', () => { again(); form.elements.name.focus(); });
     form.replaceWith(done); done.focus();
   });
 

@@ -14,7 +14,7 @@ export function adminRoutes({ db, limit, password, production }) {
     next();
   });
   const options = { httpOnly: true, sameSite: 'strict', secure: production, path: '/api/admin' };
-  router.post('/login', limit(6, 15, 'Too many attempts. Wait 15 minutes and try again.', true), (req, res) => {
+  router.post('/login', limit(6, 15, 'Too many attempts. Wait 15 minutes and try again.', { onlyFailures: true }), (req, res) => {
     const given = typeof req.body?.password === 'string' ? req.body.password : '';
     if (!timingSafeEqual(hash(given), hash(password))) return res.status(401).json({ error: 'That password is not right.' });
     const token = randomBytes(32).toString('base64url');

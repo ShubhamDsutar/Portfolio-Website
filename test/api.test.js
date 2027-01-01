@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 import { after, beforeEach, describe, test } from 'node:test';
 import { createApp } from '../server/app.js';
 import { loadConfig } from '../server/config.js';
 import { openDatabase } from '../server/db.js';
+import { fresh } from '../server/fresh.js';
 import { answerFromIndex, createAssistant } from '../server/assistant.js';
 
 const content = JSON.parse(readFileSync(new URL('../public/data/content.json', import.meta.url), 'utf8'));
@@ -50,7 +53,8 @@ describe('api', () => {
 
   test('guestbook: limits length, type and pace', async () => {
     for (const body of [{ name: 'A' }, { name: 'A', message: 'x'.repeat(181) }, { name: ['A'], message: 'hi' }]) assert.equal((await app.call('/api/guestbook', { method: 'POST', body })).status, 400);
-    for (let i = 0; i < 3; i++) await app.call('/api/guestbook', { method: 'POST', body: { name: 'A', message: `note ${i}` } });
+    // Only notes that were accepted count towards the limit, so a visitor can't be locked out by typing mistakes.
+    for (let i = 0; i < 6; i++) assert.equal((await app.call('/api/guestbook', { method: 'POST', body: { name: 'A', message: `note ${i}` } })).status, 201);
     assert.equal((await app.call('/api/guestbook', { method: 'POST', body: { name: 'A', message: 'one more' } })).status, 429);
   });
 
@@ -150,6 +154,33 @@ test('every stylesheet and script a page asks for exists', async () => {
       for (const [, url] of html.matchAll(/(?:src|href)="(\/?(?:css|js)\/[^"]+)"/g)) assert.equal((await app.call('/' + url.replace(/^\//, ''))).status, 200, `${page} asks for ${url}`);
     }
   } finally { app.stop(); }
+});
+
+test('the page preloads exactly the scripts it starts with', () => {
+  const dir = new URL('../public/', import.meta.url), html = readFileSync(new URL('index.html', dir), 'utf8'), needed = new Set();
+  const walk = (file) => {
+    for (const [, from] of readFileSync(new URL(file, dir), 'utf8').matchAll(/^import [^;]*?from '(\.[^']+)';/gm)) {
+      const next = path.posix.join(path.posix.dirname(file), from);
+      if (!needed.has(next)) { needed.add(next); walk(next); }
+    }
+  };
+  walk('js/main.js');
+  const listed = [...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map(([, url]) => url);
+  assert.deepEqual(listed.sort(), [...needed].sort(), 'update the modulepreload lines in public/index.html');
+});
+
+test('files are re-read after an edit, and a broken edit is ignored', () => {
+  const folder = mkdtempSync(path.join(os.tmpdir(), 'portfolio-')), file = path.join(folder, 'content.json');
+  let clock = 1e9;
+  const save = (text) => { writeFileSync(file, text); utimesSync(file, ++clock, clock); };
+  try {
+    save('{"name":"one"}');
+    const read = fresh(file, JSON.parse, quiet), first = read();
+    assert.equal(read(), first, 'unchanged file, same object');
+    save('{"name":"two"}'); assert.equal(read().name, 'two');
+    save('{"name":'); assert.equal(read().name, 'two');
+    save('{"name":"three"}'); assert.equal(read().name, 'three');
+  } finally { rmSync(folder, { recursive: true }); }
 });
 
 test('index answers stay on topic', () => {

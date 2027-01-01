@@ -34,7 +34,7 @@
 
 /* Every project card: a graphite frame round a panel in the project's colour */
 .project,
-.feature {
+.feature-card {
   border: 10px solid transparent;
   background:
     radial-gradient(85% 75% at 82% 0, color-mix(in oklab, var(--tone) 86%, transparent), transparent 76%) padding-box,
@@ -59,11 +59,10 @@
     radial-gradient(90% 120% at 78% 0, color-mix(in oklab, var(--tone) 82%, transparent), transparent 72%),
     linear-gradient(var(--deep), color-mix(in oklab, var(--deep) 88%, var(--tone)));
 }
-/* On a card the panel behind it carries the colour, and the picture fades out above the words */
+/* On a card the panel behind it carries the colour */
 :is(.project, .feature) .preview {
   border-radius: 0;
   background: none;
-  mask-image: linear-gradient(#000 94%, transparent);
 }
 /* The scene is 45 by 30 em, so one em is whatever makes that fit */
 .art {
@@ -74,6 +73,14 @@
   height: 30em;
   font-size: min(100cqw / 45, 100cqh / 30);
   font-weight: 500;
+}
+/* The product stands at an angle, and turns to face you when you point at it */
+:is(.project, .feature) .art {
+  transform: perspective(70em) rotateX(6deg) rotateY(-13deg) rotateZ(1.5deg);
+  transition: transform 0.9s var(--ease);
+}
+:is(.project, .feature):hover .art {
+  transform: perspective(70em) rotateX(2deg) rotateY(-4deg);
 }
 .art small {
   color: rgba(255, 255, 255, 0.62);
@@ -242,7 +249,6 @@
   border: 0.14em solid rgba(255, 255, 255, 0.22);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: turn 1s linear infinite;
 }
 .art-toast-pill .done {
   opacity: 0;
@@ -250,7 +256,6 @@
 .art-toast-pill .done i {
   border: 0;
   background: var(--accent);
-  animation: none;
 }
 .art-toast-pill .done i::after {
   content: "";
@@ -263,6 +268,9 @@
 }
 .is-playing .art-toast-pill {
   width: 13.4em;
+}
+.is-playing .art-toast-pill .busy i {
+  animation: turn 1s linear 2; /* it has faded out by then */
 }
 .is-playing .art-toast-pill .busy {
   opacity: 0;
@@ -353,18 +361,33 @@
   width: 17em;
   height: 2.5em;
 }
-.is-playing .art-keys .hit {
+/* The lit key is a second face that only fades and moves, which browsers can do without redrawing the page */
+.art-keys .hit {
+  position: relative;
+}
+.art-keys .hit::after {
+  content: attr(data-key);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--accent);
+  color: var(--deep);
+  opacity: 0;
+}
+.is-playing .art-keys .hit::after {
   animation: tap 3.2s calc(var(--i) * 170ms) infinite;
 }
 @keyframes tap {
   0%,
   13%,
   100% {
+    opacity: 0;
     translate: 0 0;
   }
   4% {
-    background: var(--accent);
-    color: var(--deep);
+    opacity: 1;
     translate: 0 0.22em;
   }
 }

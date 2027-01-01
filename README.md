@@ -15,7 +15,7 @@ Open <http://localhost:4173>. `npm run dev` restarts the server when server file
 
 ## Before you publish
 
-Everything visitors read lives in **`public/data/content.json`**. The projects, roles, and notes in it are still the sample text you started with, and the assistant repeats whatever is there, so replace them with your own first.
+Everything visitors read lives in **`public/data/content.json`**. The projects, roles, and notes in it are still the sample text you started with, and the assistant repeats whatever is there, so replace them with your own first. Save the file and reload the page: the assistant picks up the change too, with no restart.
 
 - Every project is marked `"sample": true`, which shows a "Sample" tag and stops the assistant presenting it as your work. When you replace one with a real project, set it to `false`.
 - `profile.email` and `profile.links` are empty. Fill them in and the contact links appear in the hero and contact sections. Empty ones stay hidden.
@@ -54,7 +54,7 @@ public/                what the browser loads
   js/
     main.js            starts everything
     spaces.js          shows one space at a time (Work, About, Writing…) between the same header and footer
-    sections/          fills in and runs parts of the page: render, home, projects, collection, art, dialogs, forms, assistant, clocks
+    sections/          fills in and runs parts of the page: render, home, projects, collection, about, art, dialogs, forms, assistant, clocks
     effects/           cursor, headline motion, button edge light, footer name, dropdowns, card tilt, the sea on the landing screen
     scenes/            the three 3D scenes, and the stage they share
   assets/ fonts/       images, brand icons, typeface
@@ -71,7 +71,8 @@ _archive/              older versions and screenshots. The site doesn't use it; 
 - **Landing page:** the selected work holds still while you scroll through it; under it, the large panels fill from `content.json` too, apart from their headings, which are in `public/index.html`.
 - **Work tab:** every project in a zigzag, in the order they have in `content.json`: first on the left, next on the right, and so on.
 - **Project colours and pictures:** `"tone"` in `content.json` is one of `blue`, `amber`, `violet`, `green`, `rose` or `steel` (defined at the top of `public/css/art.css`). `"visual"` names a scene in `public/js/sections/art.js`.
-- **Selected work (landing page):** names, cards, lines and filters all come from `content.json`, so adding a project there is enough. One scroll, swipe or Page Down moves one project. `REST` in `public/js/sections/projects.js` is how long the wheel must pause before the next one counts; raise it if a mouse still skips. Screens too short to hold the section scroll normally, with a sideways swipe between projects.
+- **Selected work (landing page):** the pictures, words, lines and filters all come from `content.json`, so adding a project there is enough. One scroll, swipe or Page Down moves one project. `REST` in `public/js/sections/projects.js` is how long the wheel must pause before the next one counts; raise it if a mouse still skips. Screens too short to hold the section scroll normally, with a sideways swipe between projects.
+- **New script files:** if you add one that `main.js` imports, add its `modulepreload` line in `public/index.html`. `npm test` tells you if the list is out of date.
 - **Spaces:** each section in `public/index.html` has a `data-space`; sections that share one appear together. To add a space, give a section a new `data-space`, a `data-title` and an `id`, then link to `#id` in the menu.
 - **Depth:** the card and button surfaces, edges, shadows and diagonal lines are set once in `public/css/base.css` (`--face`, `--rim`, `--slab`, `--key-face`, `--key-blue`, `--key`, `--well`, `--hatch`). The line under a heading is `<div class="rule">`.
 - **Pointer:** `public/js/effects/cursor.js`. The visitor's own pointer everywhere, and a ring of text over things you can press, open or turn. The ring says the control's name; add `data-cursor="Your words"` to change it. The `PLAIN` list names the places that never get the ring.

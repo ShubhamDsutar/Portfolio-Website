@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-auto-rows: 1fr;
-  gap: 40px 64px;
+  gap: 72px 64px;
   perspective: 1600px;
 }
 .features::before {
@@ -60,6 +60,10 @@
   grid-column: var(--side);
   display: flex;
   flex-direction: column;
+}
+/* The card is the picture alone; the words sit under it on the page */
+.feature-card {
+  position: relative;
   border-radius: 30px;
   overflow: hidden;
 }
@@ -84,32 +88,25 @@
 }
 .feature .preview {
   flex: none;
-  height: clamp(250px, 27vw, 400px);
-}
-/* The product stands at an angle, and turns to face you when you point at it */
-.feature .art {
-  transform: perspective(70em) rotateX(6deg) rotateY(-13deg) rotateZ(1.5deg);
-  transition: transform 0.9s var(--ease);
-}
-.feature:hover .art {
-  transform: perspective(70em) rotateX(2deg) rotateY(-4deg);
+  height: clamp(250px, 30vw, 460px);
 }
 .feature-copy {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 6px clamp(18px, 2.2vw, 30px) clamp(20px, 2.2vw, 28px);
-  color: rgba(255, 255, 255, 0.76);
+  padding: 24px 6px 0;
 }
 .feature-type {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 .feature h3 {
   margin: 8px 0 12px;
-  font-size: clamp(2rem, 3.4vw, 2.875rem);
+  max-width: 100%;
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  overflow-wrap: anywhere;
   line-height: 1;
   letter-spacing: -0.055em;
 }
@@ -133,19 +130,16 @@
   outline: none;
 }
 .feature:has(h3 button:focus-visible) {
+  border-radius: 30px;
   outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 .feature-lede {
   max-width: 46ch;
   margin-bottom: 18px;
-  color: #fff;
+  color: var(--soft);
   font-size: 1.0625rem;
   line-height: 1.5;
-}
-.feature .stack {
-  margin-top: auto;
-  color: rgba(255, 255, 255, 0.76);
 }
 .feature-go {
   margin-top: 20px;
@@ -163,32 +157,40 @@
     width: 18px;
   }
 }
-/* One column on phones: cards still step from side to side, by as much as there is room for */
+/* Phones: a plain stack, so no column can ever take room from the cards */
 @media (max-width: 720px) {
   .features {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    row-gap: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
   }
   .features::before,
   .feature-node {
     display: none;
   }
-  .features > :not(.feature-node) {
-    grid-area: auto;
+  .features > * {
+    width: 100%;
+    min-width: 0;
   }
-  .feature {
-    width: calc(100% - 20px);
-    margin-left: calc((var(--side) - 1) * 20px);
+  .feature-card {
     border-radius: 26px;
   }
   .feature .preview {
-    height: 58vw;
+    height: clamp(180px, 62vw, 400px);
   }
   .feature .art {
-    font-size: min(100cqw / 41, 100cqh / 28);
+    font-size: min(100cqw / 45, 100cqh / 30);
   }
   .features-end {
     padding-top: 12px;
+  }
+}
+/* With room to spare they still step from side to side */
+@media (min-width: 440px) and (max-width: 720px) {
+  .feature {
+    width: calc(100% - 28px);
+  }
+  .feature:nth-child(4n) {
+    align-self: flex-end;
   }
 }

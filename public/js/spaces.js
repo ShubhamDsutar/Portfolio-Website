@@ -68,6 +68,11 @@ export function goTo(id) {
 }
 
 export function initSpaces() {
+  // Each space stands alone, so the heading it opens with is the page's main heading.
+  new Set(sections.map((section) => section.dataset.space)).forEach((space) => {
+    const heading = $(`main > [data-space="${space}"] :is(h1, h2)`);
+    if (heading.matches('h2')) { heading.setAttribute('role', 'heading'); heading.setAttribute('aria-level', '1'); }
+  });
   history.scrollRestoration = 'manual';
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');

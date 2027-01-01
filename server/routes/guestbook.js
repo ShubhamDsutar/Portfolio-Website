@@ -7,7 +7,7 @@ const needsReview = (value) => /(https?:|www\.|\b[\w-]+\.(com|net|org|io|dev|ru|
 export function guestbookRoutes({ db, limit, reviewAll }) {
   const router = Router();
   router.get('/', (req, res) => res.json({ notes: db.notes.approved() }));
-  router.post('/', limit(6, 10, 'That was a lot of notes. Try again in a few minutes.'), (req, res) => {
+  router.post('/', limit(6, 10, 'That was a lot of notes. Try again in a few minutes.', { onlySuccesses: true }), (req, res) => {
     if (req.body?.website) return res.status(201).json({ note: null });      // the hidden field only bots fill in
     const name = text(req.body, 'name', { max: 32, label: 'Your name' });
     const message = text(req.body, 'message', { max: 180, label: 'Your note' });

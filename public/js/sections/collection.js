@@ -8,7 +8,7 @@ const ALL = 'All work';
 
 // Every card is two rows tall and starts one row after the last, on the other side.
 const card = (project, index) => `<article class="feature ${toneOf(project)}" style="--row:${index + 1};--side:${index % 2 + 1}">
-  ${preview(project)}
+  <div class="feature-card">${preview(project)}</div>
   <div class="feature-copy">
     <p class="feature-type">${e(project.type)}${project.sample ? '<span class="sample">Sample</span>' : ''}</p>
     <h3><button type="button" data-project="${e(project.id)}">${e(project.title)}</button></h3>

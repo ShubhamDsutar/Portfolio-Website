@@ -1,6 +1,6 @@
-// Selected work on the landing page. It holds still while you scroll through the projects one by one: every name is
-// listed once on the left, the current project shows on the right, and the lines between them mark
-// how far along you are. On screens too short to hold it, it becomes an ordinary section.
+// Selected work on the landing page. It holds still while you scroll through the projects one by one: its
+// picture on the left, everything about it on the right, and the lines between them mark how far
+// along you are. On screens too short to hold it, it becomes an ordinary section.
 import { $, $$, escapeHTML as e, reducedMotion } from '../util.js';
 import { watchPreviews } from '../effects/motion.js';
 import { preview, toneOf } from './art.js';
@@ -30,10 +30,15 @@ function glide(state, goal, rate, delta) {
 }
 
 export function initProjects({ projects }) {
-  const track = $('#work-track'), pin = $('#work-pin'), list = $('#work-names'), ruler = $('#work-lines'), deck = $('#project-deck');
-  deck.innerHTML = projects.map((project) => `<article class="project ${toneOf(project)}">${preview(project)}<div class="project-copy"><h3><button type="button" data-project="${e(project.id)}">${e(project.title)}</button></h3><span class="project-type">${e(project.type)}${project.sample ? '<span class="sample">Sample</span>' : ''}</span><p>${e(project.description)}</p>${stackList(project)}${projectLinks(project)}</div></article>`).join('');
-  list.innerHTML = projects.map((project, index) => `<div class="work-name" role="option" id="work-name-${index}" data-index="${index}">${e(project.title)}</div>`).join('');
-  const cards = $$('.project', deck), names = $$('.work-name', list);
+  const track = $('#work-track'), pin = $('#work-pin'), info = $('#work-info'), ruler = $('#work-lines'), deck = $('#project-deck');
+  deck.innerHTML = projects.map((project) => `<div class="project ${toneOf(project)}" data-project="${e(project.id)}">${preview(project)}</div>`).join('');
+  info.innerHTML = projects.map((project) => `<article class="work-detail ${toneOf(project)}">
+    <header><h3>${e(project.title)}</h3><span class="project-type">${e(project.type)}</span>${project.sample ? '<span class="sample">Sample</span>' : ''}</header>
+    ${stackList(project)}<p>${e(project.description)}</p>
+    <ul class="work-points">${project.features.slice(0, 4).map((point) => `<li>${e(point)}</li>`).join('')}</ul>${projectLinks(project)}
+    <button class="more" type="button" data-project="${e(project.id)}" aria-label="Read the ${e(project.title)} case study">Read case study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </article>`).join('');
+  const cards = $$('.project', deck), details = $$('.work-detail', info);
 
   let shown = projects.map((_, index) => index), next = null, lines = [];
   let wanted = 0, current = -1, presence = 1, pinned = false, height = 500, raf = 0, last = 0;
@@ -44,7 +49,7 @@ export function initProjects({ projects }) {
   let side = 0, gestureAt = -GLIDE;                         // above (-1), inside or below (1) the section, and when the visitor last scrolled
 
   function draw() {
-    deck.style.opacity = list.style.opacity = ruler.style.opacity = presence.toFixed(3);
+    deck.style.opacity = info.style.opacity = ruler.style.opacity = presence.toFixed(3);
     cards.forEach((card, index) => {
       const place = shown.indexOf(index), offset = place - cardsAt.at, seen = place >= 0 && offset > -1 && offset < 1;
       card.style.visibility = seen ? 'visible' : 'hidden';
@@ -54,7 +59,13 @@ export function initProjects({ projects }) {
       card.style.transform = offset > 0 ? `translate3d(0, ${(offset * (height + 24)).toFixed(2)}px, 0)` : offset < 0 ? `scale(${(1 + offset * 0.07).toFixed(4)})` : 'none';
       card.style.opacity = offset < 0 ? clamp(1 + offset * 1.1, 0, 1).toFixed(3) : 1;
     });
-    names.forEach((name, index) => { const place = shown.indexOf(index); if (place >= 0) name.style.setProperty('--near', clamp(1 - Math.abs(place - cardsAt.at), 0, 1).toFixed(3)); });
+    // Words can't overlap the way pictures can: one set is gone before the next arrives.
+    details.forEach((detail, index) => {
+      const place = shown.indexOf(index), offset = place - cardsAt.at, near = place < 0 ? 0 : clamp(1 - Math.abs(offset) * 2.2, 0, 1);
+      detail.style.visibility = near ? 'visible' : 'hidden';
+      detail.style.opacity = near.toFixed(3);
+      detail.style.transform = near && near < 1 ? `translate3d(0, ${(offset * 44).toFixed(2)}px, 0)` : 'none';
+    });
     lines.forEach((line, index) => {
       const away = (index - MIDDLE) / LINES - lineAt.at, near = Math.exp(-away * away * 9);
       line.style.setProperty('--near', near.toFixed(3));
@@ -79,9 +90,10 @@ export function initProjects({ projects }) {
     const place = Math.round(wanted), index = shown[place];
     if (index === current) return;
     current = index;
-    cards.forEach((card, i) => { card.inert = i !== index; card.classList.toggle('is-current', i === index); });
-    names.forEach((name, i) => name.setAttribute('aria-selected', String(i === index)));
-    list.setAttribute('aria-activedescendant', names[index].id);
+    for (const set of [cards, details]) set.forEach((item, i) => { item.inert = i !== index; item.classList.toggle('is-current', i === index); });
+    ruler.className = `work-lines ${toneOf(projects[index])}`;
+    ruler.setAttribute('aria-valuenow', place + 1); ruler.setAttribute('aria-valuemax', shown.length);
+    ruler.setAttribute('aria-valuetext', projects[index].title);
     $('#project-status').textContent = `${projects[index].title}, project ${place + 1} of ${shown.length}`;
   }
 
@@ -119,7 +131,7 @@ export function initProjects({ projects }) {
     track.classList.toggle('is-pinned', pinned);
     // A little extra at the end, so the last project gets its moment too.
     track.style.setProperty('--run', `${(lastPlace() + (lastPlace() ? 0.4 : 0)) * PER_PROJECT}px`);
-    list.parentElement.style.setProperty('--count', shown.length);
+    ruler.style.setProperty('--count', shown.length);
   }
   function rule() {
     ruler.innerHTML = Array.from({ length: shown.length * LINES }, (_, index) => `<i${index % LINES === MIDDLE ? ' class="is-project"' : ''} style="--at:${(index + 0.5) / (shown.length * LINES)}"></i>`).join('');
@@ -130,7 +142,6 @@ export function initProjects({ projects }) {
     const inside = pinned && travelled() > 0;
     shown = next; next = null; current = -1; wanted = 0;
     if (inside) scrollTo({ top: scrollY - travelled() * PER_PROJECT, behavior: 'instant' });
-    names.forEach((name, index) => { name.hidden = !shown.includes(index); });
     Object.assign(cardsAt, { at: 0, speed: 0 }); Object.assign(lineAt, { at: 0, speed: 0 });
     rule(); layout(); announce();
   }
@@ -169,7 +180,7 @@ export function initProjects({ projects }) {
   addEventListener('keydown', (event) => {
     if (['PageDown', 'PageUp', ' '].includes(event.key) && !event.target.closest('a, button, input, textarea, select')) gestureAt = performance.now();
     const way = { PageDown: 1, ArrowDown: 1, ' ': event.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[event.key], to = Math.round(wanted) + way;
-    if (!way || event.defaultPrevented || !holding() || event.target.closest('a, button, input, textarea, select, [role="listbox"]') || to < 0 || to > lastPlace()) return;
+    if (!way || event.defaultPrevented || !holding() || event.target.closest('a, button, input, textarea, select, [role="slider"]') || to < 0 || to > lastPlace()) return;
     event.preventDefault(); go(to);
   });
 
@@ -177,8 +188,7 @@ export function initProjects({ projects }) {
     const set = projects.map((_, index) => index).filter((index) => name === ALL || projects[index].category === name);
     if (String(set) !== String(next ?? shown)) { next = set; wake(); }
   });
-  list.addEventListener('click', (event) => { const name = event.target.closest('.work-name'); if (name) go(shown.indexOf(Number(name.dataset.index))); });
-  list.addEventListener('keydown', (event) => {
+  ruler.addEventListener('keydown', (event) => {
     const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[event.key], place = Math.round(wanted);
     const to = by ? place + by : event.key === 'Home' ? 0 : event.key === 'End' ? lastPlace() : null;
     if (to === null) return;

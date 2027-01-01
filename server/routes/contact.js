@@ -4,7 +4,7 @@ import { KINDS } from '../mailer.js';
 
 export function contactRoutes({ db, limit, mailer, log }) {
   const router = Router();
-  router.post('/', limit(5, 15, 'You have sent several messages already. Try again in a few minutes.'), (req, res) => {
+  router.post('/', limit(5, 15, 'You have sent several messages already. Try again in a few minutes.', { onlySuccesses: true }), (req, res) => {
     if (req.body?.website) return res.status(201).json({ ok: true });
     const kind = req.body?.kind ?? 'hello';
     if (!Object.hasOwn(KINDS, kind)) throw new InputError('Choose what you have in mind from the list.', 'kind');

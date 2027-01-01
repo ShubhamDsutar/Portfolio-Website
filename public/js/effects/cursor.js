@@ -3,7 +3,7 @@
 // Mouse and pen only; touch and keyboard users keep native behaviour.
 import { $, reducedMotion } from '../util.js';
 
-const PRESSABLE = 'a[href], button:not(:disabled), summary, .work-name, [role="combobox"]';
+const PRESSABLE = 'a[href], button:not(:disabled), summary, .project[data-project], [role="combobox"]';
 // Rows and running text sit too close together for a ring: it would cover the choices next to them.
 const PLAIN = 'input, textarea, select, .menu-row, #search-results, #reader-body, .skip-link';
 const LONGEST = 24, TALL = 90;                // letters that fit round the ring; px from which a control gets the full size

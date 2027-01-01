@@ -1,4 +1,4 @@
-/* The first screen: a sea at night, with the name running the full width of the page across it. */
+/* The first screen: a sea at night, with the name across it. */
 
 .hero {
   position: relative;
@@ -38,7 +38,6 @@
 }
 .hero-grid {
   position: relative;
-  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto auto;
@@ -55,10 +54,10 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
-/* cqw is a hundredth of the column, so the name always spans it exactly */
+/* 120px on laptops and larger, then in step with the screen: about 97px on a tablet, 49px on a phone */
 .hero h1 {
-  margin: 0.02em 0 0 -0.045em;
-  font-size: 14.9cqw;
+  margin: 0.04em 0 0 -0.045em;
+  font-size: clamp(2.375rem, 12.6vw, 7.5rem);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.055em;

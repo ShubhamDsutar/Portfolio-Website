@@ -27,6 +27,25 @@
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/overlays.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <!-- Everything the page starts with, asked for at once rather than one discovery at a time. npm test checks this list. -->
+  <link rel="preload" href="data/content.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/util.js">
+  <link rel="modulepreload" href="js/spaces.js">
+  <link rel="modulepreload" href="js/sections/render.js">
+  <link rel="modulepreload" href="js/effects/motion.js">
+  <link rel="modulepreload" href="js/sections/home.js">
+  <link rel="modulepreload" href="js/sections/projects.js">
+  <link rel="modulepreload" href="js/sections/art.js">
+  <link rel="modulepreload" href="js/sections/collection.js">
+  <link rel="modulepreload" href="js/sections/dialogs.js">
+  <link rel="modulepreload" href="js/sections/forms.js">
+  <link rel="modulepreload" href="js/sections/assistant.js">
+  <link rel="modulepreload" href="js/sections/about.js">
+  <link rel="modulepreload" href="js/sections/clocks.js">
+  <link rel="modulepreload" href="js/effects/cursor.js">
+  <link rel="modulepreload" href="js/effects/dropdown.js">
+  <link rel="modulepreload" href="js/effects/tilt.js">
+  <link rel="modulepreload" href="js/effects/specular.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -91,9 +110,9 @@
             <div class="heading"><h2 class="lines" id="selected-title"><span class="line"><span>Selected work</span></span></h2><div class="chips" id="project-filters" role="group" aria-label="Filter projects"></div></div>
             <div class="rule" aria-hidden="true"></div>
             <div class="showcase">
-              <div class="work-names" id="work-names" role="listbox" tabindex="0" aria-label="Projects"></div>
-              <div class="work-lines" id="work-lines" aria-hidden="true"></div>
               <div class="deck" id="project-deck"></div>
+              <div class="work-lines" id="work-lines" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Project" aria-valuemin="1"></div>
+              <div class="work-info" id="work-info"></div>
             </div>
           </div>
         </div>
@@ -184,7 +203,7 @@
             <strong id="away-clock">--:--</strong>
             <select id="zone"><option value="America/Los_Angeles">San Francisco</option><option value="America/New_York">New York</option><option value="Europe/London">London</option><option value="Europe/Berlin">Berlin</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Singapore">Singapore</option><option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option></select>
           </div>
-          <div class="overlap"><div class="overlap-track" id="overlap-track" aria-hidden="true"></div><p id="overlap-text"></p></div>
+          <div class="overlap"><div class="overlap-slide"><div class="overlap-track" id="overlap-track" aria-hidden="true"></div><input type="range" id="hour" min="0" max="23.5" step="0.5" aria-label="Hour of the day in Mumbai"></div><p id="overlap-pick" class="overlap-pick"></p><p id="overlap-text"></p></div>
         </div>
       </div>
     </section>

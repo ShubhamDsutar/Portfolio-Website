@@ -43,7 +43,7 @@ export const categories = (items) => [...new Set(items.map((item) => item.catego
 
 export function renderAll(content) {
   logos = content.logos;
-  const { profile, skills, experiences, principles, articles, tools } = content;
+  const { profile, skills, articles, tools } = content;
 
   // Hero, about, contact
   $('#hero-role').textContent = profile.role;
@@ -61,10 +61,6 @@ export function renderAll(content) {
   // Capabilities, each with the skills behind it
   $('#capability-grid').innerHTML = content.capabilities.map((item) => `<article class="panel capability"><div class="vignette" aria-hidden="true">${vignettes[item.visual] || ''}</div><h3>${e(item.title)}</h3><p>${e(item.body)}</p><ul class="skill-list" aria-label="${e(item.title)} skills">${skills.filter((skill) => skill.category === item.category).map((skill) => `<li>${logo(skill.name)}${e(skill.name)}</li>`).join('')}</ul></article>`).join('');
   watchPreviews($('#capability-grid'));
-
-  // Experience and process
-  $('#experience-list').innerHTML = experiences.map((item) => `<li><time>${e(/\d/.test(item.dates) ? item.dates.replace('NOW', 'present').replace(' — ', ' to ') : 'Ongoing')}</time><div><h3>${e(item.role)}</h3><span class="company">${e(item.company.replace(' · ', ', '))}</span></div><p>${e(item.summary)}</p></li>`).join('');
-  $('#steps').innerHTML = principles.map((item) => `<li><h3>${e(item.title)}</h3><p>${e(item.body)}</p></li>`).join('');
 
   // Writing
   const drawNotes = (query = '') => {
